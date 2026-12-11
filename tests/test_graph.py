@@ -5,12 +5,14 @@ from pathlib import Path
 
 import pytest
 
-from techassist import llm
+from techassist import llm, mcp_client
 from techassist.agents.intake import IntakeDetails, IntakeResult
+from techassist.agents.workflow import TicketDraft
 from techassist.agents.replies import SERVICE_DESK
 from techassist.graph import build_graph, run_turn
 from techassist.rag import retrieve as rag
 from techassist.rag.retrieve import Passage
+from techassist.tickets import TicketResult
 
 CALL = {"agent": "fake", "model": "fake", "input_tokens": 1, "output_tokens": 1,
         "seconds": 0.0, "request_id": None}
@@ -20,6 +22,26 @@ PASSAGE = Passage(text="Go to the VPN website and select your group.",
                   title="Virtual Private Network (VPN)",
                   url="https://www.sjsu.edu/it/services/network/vpn.php",
                   category="WIFI_VPN", chunk_id="vpn-000", score=0.7)
+
+
+DRAFT = TicketDraft(title="SJSU VPN won't connect off campus", description="The student "
+                    "can't connect to the SJSU VPN from home.", device=None, location=None,
+                    error_message=None, steps_tried=None, next_step="Check the VPN group.")
+
+
+class FakeTickets:
+    """Stands in for the MCP ticket tool: records what it was sent, can be made to fail."""
+
+    def __init__(self):
+        self.sent = []
+        self.fail_with = None
+
+    def create(self, fields):
+        self.sent.append(fields)
+        if self.fail_with:
+            raise mcp_client.TicketError(self.fail_with)
+        return TicketResult(id=f"SIM-{len(self.sent):04d}", status="open", backend="simulated",
+                            labels=[], note="SIMULATED ticket", fields=fields)
 
 
 def classify(category="WIFI_VPN", **overrides):
@@ -39,6 +61,8 @@ def world(monkeypatch):
     def parse_structured(agent, **kwargs):
         prompt = kwargs["messages"][0]["content"]
         prompts.append(prompt)
+        if agent == "workflow":
+            return llm.LLMResult(output=DRAFT, text="", call=CALL)
         latest = prompt.split("<latest_student_message>\n")[1].split("\n</latest")[0]
         if latest == "BOOM":
             raise llm.LLMError("TechAssist couldn't reach the Claude API.")
@@ -52,12 +76,15 @@ def world(monkeypatch):
     monkeypatch.setattr(llm, "parse_structured", parse_structured)
     monkeypatch.setattr(llm, "generate_text", generate_text)
     monkeypatch.setattr(rag, "retrieve", lambda *a, **k: [PASSAGE])
+    tickets = FakeTickets()
+    monkeypatch.setattr(mcp_client, "create_ticket", tickets.create)
     graph = build_graph()
     thread = uuid.uuid4().hex
 
-    def turn(message=None, action=None):
-        return run_turn(graph, thread, message=message, action=action).state
+    def turn(message=None, action=None, edits=None):
+        return run_turn(graph, thread, message=message, action=action, ticket_edits=edits).state
 
+    turn.tickets = tickets
     return plan, prompts, turn, graph, thread
 
 
@@ -186,3 +213,138 @@ def test_diagram_has_every_agent(world):
     mermaid = graph.get_graph().draw_mermaid()
     for node in ("intake", "knowledge", "workflow", "escalation"):
         assert node in mermaid
+
+
+# --- Tickets (Phase 4) ---------------------------------------------------------------------
+
+EDITS = {"device": "Windows 11 laptop", "location": "off campus, home", "error_message": "",
+         "steps_tried": "Reinstalled the VPN client"}
+
+
+def _answered(world):
+    plan, _, turn, *_ = world
+    plan["VPN fails"] = classify("WIFI_VPN")
+    turn("VPN fails")
+    return turn
+
+
+def test_create_ticket_drafts_and_sends_nothing(world):
+    turn = _answered(world)
+    state = turn(action="create_ticket")
+    assert state["route_trace"] == ["Workflow"]
+    assert state["reply"]["kind"] == "ticket_draft"
+    draft = state["ticket_draft"]
+    assert (draft["title"], draft["category"], draft["priority"]) == (DRAFT.title, "WIFI_VPN", "Medium")
+    assert state["llm_calls"]
+    assert turn.tickets.sent == []
+
+
+def test_submit_creates_the_ticket_then_hands_off(world):
+    turn = _answered(world)
+    turn(action="create_ticket")
+    state = turn(action="submit_ticket", edits=EDITS)
+    assert state["route_trace"] == ["Workflow", "Escalation"]
+    assert state["reply"]["kind"] == "ticket_created"
+    assert "SIM-0001" in state["reply"]["text"] and "simulated" in state["reply"]["text"]
+    sent = turn.tickets.sent[0]
+    assert sent.device_location == "Windows 11 laptop; off campus, home"
+    assert sent.troubleshooting == "Reinstalled the VPN client"
+    assert state["ticket"]["display_id"] == "SIM-0001"
+    assert "Ticket: SIM-0001" in state["handoff_summary"]
+    assert state["ticket_draft"] is None
+
+
+def test_handoff_after_a_button_uses_the_last_question_and_the_confirmed_ticket(world):
+    plan, _, turn, *_ = world
+    plan["VPN fails"] = classify("WIFI_VPN", details=NO_DETAILS.model_copy(
+        update={"location": "off campus"}))
+    turn("VPN fails")
+    turn(action="create_ticket")
+    summary = turn(action="submit_ticket", edits=EDITS)["handoff_summary"]
+    assert "Student said (redacted): VPN fails" in summary
+    assert "Device and location: Windows 11 laptop; off campus, home" in summary
+    assert "Troubleshooting attempted: Reinstalled the VPN client" in summary
+    assert "Location: off campus\n" not in summary + "\n"  # Intake's older guess is replaced
+
+
+def test_failed_submit_shows_no_ticket_number(world):
+    turn = _answered(world)
+    turn.tickets.fail_with = "GitHub rejected the token (401). Check GITHUB_TOKEN in .env."
+    turn(action="create_ticket")
+    state = turn(action="submit_ticket", edits=EDITS)
+    assert state["route_trace"] == ["Workflow"]
+    assert state["reply"]["kind"] == "ticket_failed"
+    text = state["reply"]["text"]
+    assert text.startswith("Ticket not created") and SERVICE_DESK["phone"] in text
+    assert "SIM-" not in text and state["ticket"] is None
+    assert state["ticket_error"].startswith("GitHub rejected the token")
+    assert state["ticket_draft"]["device"] == "Windows 11 laptop"  # kept, so Submit can retry
+
+
+def test_submit_with_a_required_field_empty_asks_for_it(world):
+    turn = _answered(world)
+    turn(action="create_ticket")
+    state = turn(action="submit_ticket", edits=EDITS | {"location": "  "})
+    assert state["reply"]["kind"] == "ticket_draft"
+    assert "Location" in state["reply"]["text"]
+    assert turn.tickets.sent == []
+
+
+def test_submit_without_a_draft_sends_nothing(world):
+    *_, turn, _, _ = world
+    state = turn(action="submit_ticket", edits=EDITS)
+    assert state["reply"]["kind"] == "unavailable"
+    assert turn.tickets.sent == []
+
+
+def test_secrets_in_the_ticket_form_never_reach_the_tool_or_checkpointer(world):
+    turn = _answered(world)
+    _, _, _, graph, thread = world
+    turn(action="create_ticket")
+    leaky = EDITS | {"steps_tried": "Signed in, my password is Sp4rtan! then code 482913"}
+    state = turn(action="submit_ticket", edits=leaky)
+    assert state["redactions"] == ["password", "Duo code"]
+    sent = turn.tickets.sent[0].model_dump_json()
+    everything = repr(list(graph.get_state_history({"configurable": {"thread_id": thread}})))
+    for secret in ("Sp4rtan!", "482913"):
+        assert secret not in sent and secret not in everything
+
+
+def test_typed_ticket_request_gets_a_draft(world):
+    plan, _, turn, *_ = world
+    plan["still broken, can someone look?"] = classify("WIFI_VPN", wants_ticket=True)
+    state = turn("still broken, can someone look?")
+    assert state["reply"]["kind"] == "ticket_draft"
+
+
+def test_security_case_files_a_high_priority_ticket(world):
+    plan, _, turn, *_ = world
+    plan["I approved a Duo push I didn't start"] = classify(
+        "SECURITY_ESCALATION", risk_flags=["unrecognized_duo_push"], urgency="high")
+    state = turn("I approved a Duo push I didn't start")
+    assert state["route_trace"] == ["Intake", "Escalation"]
+    sent = turn.tickets.sent[0]
+    assert (sent.priority, sent.category) == ("High", "SECURITY_ESCALATION")
+    assert "secure the account" in sent.next_step
+    assert state["ticket"]["display_id"] == "SIM-0001"
+    assert "SIM-0001" in state["reply"]["text"]
+
+
+def test_a_second_escalation_points_back_to_the_first_ticket(world):
+    plan, _, turn, *_ = world
+    plan["I lost my phone"] = classify("LOGIN_MFA", risk_flags=["lost_or_new_phone"], urgency="high")
+    turn("I lost my phone")
+    state = turn("I lost my phone")
+    assert len(turn.tickets.sent) == 1
+    assert "already have a High-priority ticket from this conversation: SIM-0001" in state["reply"]["text"]
+
+
+def test_escalation_ticket_failure_says_ticket_not_created(world):
+    plan, _, turn, *_ = world
+    turn.tickets.fail_with = "Couldn't reach GitHub (ConnectError); no ticket was created."
+    plan["I lost my phone"] = classify("LOGIN_MFA", risk_flags=["lost_or_new_phone"], urgency="high")
+    state = turn("I lost my phone")
+    text = state["reply"]["text"]
+    assert "Ticket not created" in text and SERVICE_DESK["phone"] in text
+    assert state["ticket"] is None and "SIM-" not in text
+    assert state["ticket_error"].startswith("Couldn't reach GitHub")

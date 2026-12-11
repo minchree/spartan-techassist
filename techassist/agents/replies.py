@@ -34,6 +34,17 @@ TRY_AGAIN = (
     "device you're using (for example, a Windows laptop or an iPhone)."
 )
 
+TICKET_DRAFT = (
+    "Here's the ticket I'd file for IT staff. Check it, fill in anything missing, then press "
+    "Submit ticket. Nothing is sent until you do."
+)
+
+TICKET_FAILED = (
+    "Ticket not created. The ticket tool didn't confirm it, so there is no ticket number. "
+    f"Contact the {DESK_LINK} instead: call {SERVICE_DESK['phone']}, or use their chat or video "
+    "appointments. Your draft is kept, so you can also press Submit ticket to try again."
+)
+
 RESOLVED = "Glad that fixed it. How did TechAssist do? You can rate this conversation below."
 
 

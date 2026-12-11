@@ -75,8 +75,12 @@ class TechAssistState(TypedDict, total=False):
     sources: list[dict]  # [{n, title, url, score, snippet, cited}]
     top_score: float | None
     grounded: bool
-    # Workflow and Escalation (Phase 4 adds the ticket)
-    ticket: dict | None
+    # Workflow and Escalation
+    ticket_edits: dict | None  # this turn's edits from the ticket form, already redacted
+    ticket_draft: dict | None  # the draft waiting for the student to confirm (kept across turns)
+    ticket: dict | None  # a ticket the tool created this turn: TicketResult + display_id
+    ticket_error: str | None  # why the tool did not create one this turn
+    escalation_ticket: dict | None  # the High-priority ticket Escalation filed (kept)
     handoff_summary: str | None
     reason: str | None
     resolved: bool

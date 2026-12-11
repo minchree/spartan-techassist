@@ -1,1 +1,1 @@
-"""MCP ticket server used by the Workflow and Escalation agents."""
+"""The Spartan TechAssist ticket MCP server (run: python -m mcp_server.ticket_server)."""

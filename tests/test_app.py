@@ -1,7 +1,8 @@
 """UI tests for app.py with Streamlit's AppTest: the real graph, a fake model, fake retrieval.
 
-No browser, no network, no model calls. AppTest runs the script in this process, so patching
-`techassist.llm` and `techassist.rag.retrieve` reaches the agents inside the cached graph.
+No browser, no network, no model calls, no ticket server. AppTest runs the script in this
+process, so patching `techassist.llm`, `techassist.rag.retrieve` and `techassist.mcp_client`
+reaches the agents inside the cached graph.
 """
 
 import csv
@@ -10,10 +11,12 @@ from pathlib import Path
 import pytest
 from streamlit.testing.v1 import AppTest
 
-from techassist import llm
+from techassist import llm, mcp_client
 from techassist.agents.intake import IntakeDetails, IntakeResult
+from techassist.agents.workflow import TicketDraft
 from techassist.rag import retrieve as rag
 from techassist.rag.retrieve import Passage
+from techassist.tickets import TicketResult
 
 APP = str(Path(__file__).resolve().parent.parent / "app.py")
 CALL = {"agent": "fake", "model": "fake", "input_tokens": 1, "output_tokens": 1,
@@ -29,6 +32,9 @@ DESK = Passage(text="Phone: (408) 924-1530. Chat and video appointments are avai
                url="https://www.sjsu.edu/it/services/support/it-service-desk/index.php",
                category="GENERAL", chunk_id="desk-000", score=0.48)
 ANSWER = "1. Open the VPN website and pick your group [1]."
+DRAFT = TicketDraft(title="SJSU VPN won't connect off campus", description="The student can't "
+                    "connect to the SJSU VPN.", device="Windows 11 laptop", location=None,
+                    error_message=None, steps_tried=None, next_step="Check the VPN group.")
 
 
 def classify(message: str) -> IntakeResult:
@@ -73,6 +79,8 @@ def fake_agents(monkeypatch):
     def parse_structured(agent, **kwargs):
         prompt = kwargs["messages"][0]["content"]
         prompts.append(prompt)
+        if agent == "workflow":
+            return llm.LLMResult(output=DRAFT, text="", call=CALL)
         latest = prompt.split("<latest_student_message>\n")[1].split("\n</latest")[0]
         return llm.LLMResult(output=classify(latest), text="", call=CALL)
 
@@ -86,8 +94,42 @@ def fake_agents(monkeypatch):
     return prompts
 
 
+class FakeTickets:
+    """Stands in for the MCP ticket server: lists its tools, records tickets, can fail."""
+
+    def __init__(self):
+        self.sent = []
+        self.fail_with = None
+        self.status = "open"
+
+    def tool_names(self):
+        return ["create_ticket", "get_ticket_status"]
+
+    def create(self, fields):
+        if self.fail_with:
+            raise mcp_client.TicketError(self.fail_with)
+        self.sent.append(fields)
+        return self._result(f"SIM-{len(self.sent):04d}", fields)
+
+    def status_of(self, ticket_id):
+        return self._result(ticket_id, self.sent[0]).model_copy(update={"status": self.status})
+
+    def _result(self, ticket_id, fields):
+        return TicketResult(id=ticket_id, status="open", backend="simulated",
+                            labels=[], note="SIMULATED ticket", fields=fields)
+
+
 @pytest.fixture
-def app(no_credentials, logs, fake_agents) -> AppTest:
+def fake_tickets(monkeypatch):
+    tickets = FakeTickets()
+    monkeypatch.setattr(mcp_client, "tool_names", tickets.tool_names)
+    monkeypatch.setattr(mcp_client, "create_ticket", tickets.create)
+    monkeypatch.setattr(mcp_client, "ticket_status", tickets.status_of)
+    return tickets
+
+
+@pytest.fixture
+def app(no_credentials, logs, fake_agents, fake_tickets) -> AppTest:
     at = AppTest.from_file(APP, default_timeout=30)
     at.run()
     return at
@@ -285,3 +327,131 @@ def test_new_conversation_clears_history_and_starts_a_new_thread(app):
     app.button(key="new-conversation").click().run()
     assert user_texts(app) == []
     assert app.session_state["thread_id"] != thread
+
+
+# --- Tickets -------------------------------------------------------------------------------
+
+FORM = {"device": "Windows 11 laptop", "location": "off campus, home Wi-Fi",
+        "error_message": "", "steps_tried": "Reinstalled the VPN client"}
+
+
+def open_draft(at: AppTest) -> AppTest:
+    """Ask a question, then press Create ticket under the answer (the draft is message 3)."""
+    ask(at, "VPN won't connect")
+    at.button(key="create_ticket-1").click().run()
+    assert not at.exception
+    return at
+
+
+def fill(at: AppTest, index: int, values: dict) -> None:
+    """Type into the draft card, then rerun: the fields commit live, as in the browser."""
+    for key, value in values.items():
+        at.text_input(key=f"draft-{index}-{key}").set_value(value)
+    at.run()
+
+
+def page_text(at: AppTest) -> str:
+    return all_text(at) + "\n" + "\n".join(m.value for m in at.sidebar.markdown)
+
+
+def test_sidebar_lists_the_mcp_tools(app):
+    sidebar = "\n".join(m.value for m in app.sidebar.markdown)
+    assert "<div>create_ticket</div><div>get_ticket_status</div>" in sidebar
+
+
+def test_sidebar_says_why_when_the_ticket_server_is_down(no_credentials, logs, fake_agents,
+                                                         monkeypatch):
+    def down():
+        raise mcp_client.TicketError("The ticket server didn't start (ModuleNotFoundError).")
+
+    monkeypatch.setattr(mcp_client, "tool_names", down)
+    at = AppTest.from_file(APP, default_timeout=30)
+    at.run()
+    assert not at.exception
+    assert "The ticket server didn't start" in "\n".join(c.value for c in at.sidebar.caption)
+
+
+def test_create_ticket_shows_a_draft_to_check_and_sends_nothing(app, fake_tickets):
+    open_draft(app)
+    assert "Check your ticket before it's sent" in all_text(app)
+    assert app.text_input(key="draft-3-device").value == "Windows 11 laptop"  # prefilled
+    assert app.text_input(key="draft-3-location").value == ""
+    assert {"submit-3", "cancel-3"} <= {b.key for b in app.button}
+    assert fake_tickets.sent == []
+
+
+def test_submit_files_the_ticket_and_shows_the_card(app, fake_tickets):
+    open_draft(app)
+    fill(app, 3, FORM)
+    app.button(key="submit-3").click().run()
+    assert not app.exception
+    shown = page_text(app)
+    assert "Ticket SIM-0001 created" in shown and "SIMULATED" in shown
+    assert "Windows 11 laptop; off campus, home Wi-Fi" in shown
+    assert '<span class="ta-node now">Escalation</span>' in shown
+    assert "Handoff for IT staff" in shown and "Ticket: SIM-0001 (simulated)" in shown
+    assert fake_tickets.sent[0].troubleshooting == "Reinstalled the VPN client"
+
+
+def test_submit_stays_disabled_while_a_required_field_is_empty(app, fake_tickets):
+    open_draft(app)
+    assert app.button(key="submit-3").disabled  # Location and Steps tried start empty
+    assert "Fill in Location and Steps tried to submit." in all_text(app)
+    fill(app, 3, FORM | {"location": ""})
+    assert app.button(key="submit-3").disabled
+    assert "Fill in Location to submit." in all_text(app)
+    fill(app, 3, {"location": "  "})  # spaces don't count
+    assert app.button(key="submit-3").disabled
+    fill(app, 3, {"location": "off campus"})
+    assert not app.button(key="submit-3").disabled
+    assert "to submit." not in all_text(app)
+    assert fake_tickets.sent == []
+
+
+def test_a_failed_ticket_shows_no_number_and_can_be_retried(app, fake_tickets):
+    fake_tickets.fail_with = "GitHub rejected the token (401). Check GITHUB_TOKEN in .env."
+    open_draft(app)
+    fill(app, 3, FORM)
+    app.button(key="submit-3").click().run()
+    shown = all_text(app)
+    assert "Ticket not created" in shown and "(408) 924-1530" in shown
+    assert "Reason: GitHub rejected the token (401)" in shown
+    assert "SIM-" not in shown and "created</div>" not in shown
+    fake_tickets.fail_with = None
+    app.button(key="submit_ticket-5").click().run()  # the kept draft, sent again
+    assert "Ticket SIM-0001 created" in all_text(app)
+    assert fake_tickets.sent[0].device_location == "Windows 11 laptop; off campus, home Wi-Fi"
+
+
+def test_cancel_sends_nothing(app, fake_tickets):
+    open_draft(app)
+    app.button(key="cancel-3").click().run()
+    assert "no ticket was created" in message_text(app.chat_message[-1])
+    assert "submit-3" not in {b.key for b in app.button}
+    assert fake_tickets.sent == []
+
+
+def test_secrets_typed_into_the_ticket_form_are_removed(app, fake_tickets):
+    open_draft(app)
+    fill(app, 3, FORM | {"steps_tried": "Logged in, my password is Sp4rtan! then 482913"})
+    app.button(key="submit-3").click().run()
+    shown = all_text(app)
+    assert "I removed a password and a Duo code from your ticket before using it." in shown
+    sent = fake_tickets.sent[0].model_dump_json()
+    assert "Sp4rtan!" not in sent and "482913" not in sent and "Sp4rtan!" not in shown
+    assert "Sp4rtan!" not in repr(app.session_state["messages"])
+
+
+def test_lost_phone_files_a_high_priority_ticket(app, fake_tickets):
+    ask(app, "I lost my phone and can't get Duo codes")
+    shown = all_text(app)
+    assert "Ticket SIM-0001 created" in shown and "<td>High</td>" in shown
+    assert fake_tickets.sent[0].priority == "High"
+
+
+def test_check_status_asks_the_ticket_tool(app, fake_tickets):
+    ask(app, "I lost my phone and can't get Duo codes")
+    fake_tickets.status = "closed"
+    app.button(key="status-1").click().run()
+    shown = all_text(app)
+    assert "closed." in shown and '<span class="ta-chip">Closed</span>' in shown

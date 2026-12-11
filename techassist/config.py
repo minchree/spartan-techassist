@@ -33,12 +33,14 @@ class Settings:
     anthropic_model: str
     intake_effort: str
     knowledge_effort: str
+    workflow_effort: str
     # Where Anthropic credentials come from: "api_key", "auth_token", "profile", or None.
     # The key itself is never stored here; the SDK reads it from the environment.
     anthropic_credentials: str | None
     ticket_backend: str
     github_token: str = field(repr=False)
     github_tickets_repo: str
+    github_api_url: str
     retrieval_min_score: float
     retrieval_top_k: int
     chroma_path: Path
@@ -134,10 +136,12 @@ def load_settings(env: Mapping[str, str] | None = None) -> Settings:
         anthropic_model=text("ANTHROPIC_MODEL", DEFAULT_MODEL),
         intake_effort=effort("INTAKE_EFFORT", "low"),
         knowledge_effort=effort("KNOWLEDGE_EFFORT", "medium"),
+        workflow_effort=effort("WORKFLOW_EFFORT", "low"),
         anthropic_credentials=anthropic_credentials_source(env),
         ticket_backend=text("TICKET_BACKEND", "simulated").lower(),
         github_token=text("GITHUB_TOKEN"),
         github_tickets_repo=text("GITHUB_TICKETS_REPO"),
+        github_api_url=text("GITHUB_API_URL", "https://api.github.com").rstrip("/"),
         retrieval_min_score=number("RETRIEVAL_MIN_SCORE", DEFAULT_MIN_SCORE, 0.0, 1.0),
         retrieval_top_k=int(number("RETRIEVAL_TOP_K", DEFAULT_TOP_K, 1, 20)),
         chroma_path=path("CHROMA_PATH", "data/chroma"),

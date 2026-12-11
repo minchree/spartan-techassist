@@ -82,7 +82,13 @@ The ticket MCP server uses its own narrow token, not your `gh` sign-in.
 4. **Repository access:** *Only select repositories* → `spartan-techassist-tickets`.
 5. **Permissions → Repository permissions → Issues:** *Read and write*. (Metadata: Read-only is added automatically.) Leave everything else at *No access*.
 6. Generate the token and copy it.
-7. Open `.env` in an editor and set:
+7. Save it to `.env` with the helper script. It hides what you paste, checks that the token can read the repo's issues, and only then writes the three settings (creating `.env` from `.env.example` if needed):
+
+   ```powershell
+   .venv\Scripts\python scripts\set_github_token.py <your-github-username>/spartan-techassist-tickets
+   ```
+
+   Or open `.env` in an editor and set them yourself:
 
    ```
    TICKET_BACKEND=github

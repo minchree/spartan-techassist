@@ -142,17 +142,32 @@ class Turn:
     seconds: float
 
 
-def run_turn(graph, thread_id: str, message: str | None = None, action: str | None = None) -> Turn:
-    """Run one student turn: a typed message, or a button action.
+def run_turn(
+    graph,
+    thread_id: str,
+    message: str | None = None,
+    action: str | None = None,
+    ticket_edits: dict | None = None,
+) -> Turn:
+    """Run one student turn: a typed message, or a button action (with ticket form edits).
 
-    The message is redacted here, before it enters the graph, so the raw text never reaches
-    the checkpointer, the model, a ticket, or a log.
+    The message and the edits are redacted here, before they enter the graph, so the raw text
+    never reaches the checkpointer, the model, a ticket, or a log.
     """
     cleaned = redact(message) if message is not None else None
+    kinds = list(cleaned.kinds) if cleaned else []
+    edits = None
+    if ticket_edits is not None:
+        edits = {}
+        for key, value in ticket_edits.items():
+            scrubbed = redact(value or "")
+            edits[key] = scrubbed.text.strip()
+            kinds += [k for k in scrubbed.kinds if k not in kinds]
     inputs: dict = {
         "action": action,
         "user_message": cleaned.text if cleaned else None,
-        "redactions": cleaned.kinds if cleaned else [],
+        "redactions": kinds,
+        "ticket_edits": edits,
         "route_trace": [],
         "llm_calls": [],
         "reply": None,
@@ -163,6 +178,8 @@ def run_turn(graph, thread_id: str, message: str | None = None, action: str | No
         "grounded": False,
         "reason": None,
         "handoff_summary": None,
+        "ticket": None,
+        "ticket_error": None,
     }
     if cleaned is not None:
         inputs["messages"] = [{"role": "user", "content": cleaned.text}]

@@ -16,3 +16,4 @@ data/latency.csv
 # Local tool state
 .claude/
 .taste-skill/
+data/mcp_server.log
