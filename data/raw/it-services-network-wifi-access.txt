@@ -1,0 +1,39 @@
+# WiFi Network Access
+
+Wireless access to the University network and the Internet.
+
+## What You Need to Know
+
+SJSU offers three main wireless networks for different users or systems:
+
+- eduroam
+  - A secure network for students, faculty and staff that provides encrypted connectivity for wireless users who have an account with an sjsu.edu email address. This is the preferred network for those with an SJSU account.
+  - Students, faculty, and staff can connect to hundreds of secure networks across the world using their SJSU login. Eduroam is an international roaming service that has thousands of participating universities, libraries, and other learning institutions. There are over 2,000 available eduroam networks across the United States, including at least one in every major city and many throughout the SF Bay Area and California. Visit Eduroam to find your nearest network.
+  - Note: you must use your SJSU email address (not your Tower ID) to log into eduroam.
+- SJSU\_guest
+                     
+                     
+  - This is an open, unencrypted wireless network for campus visitors.
+  - The guest network has less bandwidth and less access than eduroam, and therefore is not intended to be used by students, faculty, or staff.
+- SJSU\_device
+                     
+                     
+  - A network for students, faculty, and staff to self-register network-enabled devices (such as gaming consoles, Apple TV, etc.) that do not support WPA2 security.
+  - Devices can be registered by their MAC address at the portal device.sjsu.edu. The MAC address is typically listed on the back or bottom of your device, with the format XX:XX:XX:XX:XX:XX (six groups of two hexadecimal digits, with colons, dashes, or no separators). You will need to log in with your SJSU account, and be on an SJSU network to access the portal.
+
+## Who Has Access
+
+- Students
+- Faculty
+- Staff
+- Visitors
+
+## Additional Resources
+
+### Wi-Fi Setup Guides
+
+## Support: Need Help or Have Questions
+
+For help with Internet or network access, open a help ticket with a brief description of the issue.
+
+For information about the correct network to request, contact your local departmental IT support staff.

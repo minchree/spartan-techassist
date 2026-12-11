@@ -1,0 +1,98 @@
+# Retrieval eval: student-style questions and the official page(s) that answer them.
+# `category` is what Intake would assign (null = no category filter).
+# `expected` lists every source page that answers the question; most have exactly one.
+# Where two pages carry the same steps (Duo setup appears on both the Duo page and the
+# first-time login guide), both are listed. Run: .venv\Scripts\python -m eval.retrieval_eval
+cases:
+# --- LOGIN_MFA ---------------------------------------------------------------------
+- question: I'm getting a new iPhone. How do I move Duo over to it?
+  category: LOGIN_MFA
+  expected:
+  - https://blogs.sjsu.edu/informationtechnology/2023/03/30/sjsu-it-tips-bringing-duo-to-a-new-device/
+  - https://www.sjsu.edu/it/security/multi-factor/duo-setup.php
+- question: How do I install and enroll Duo Mobile for my SJSU account?
+  category: LOGIN_MFA
+  expected:
+  - https://www.sjsu.edu/it/security/multi-factor/duo-setup.php
+  - https://www.sjsu.edu/it/services/support/it-service-desk/first-time-login.php
+- question: It's my first time logging in. How do I set my SJSUOne password?
+  category: LOGIN_MFA
+  expected:
+  - https://www.sjsu.edu/it/services/support/it-service-desk/first-time-login.php
+- question: Can Duo send the push automatically so I don't have to pick an option every time?
+  category: LOGIN_MFA
+  expected:
+  - https://www.sjsu.edu/it/security/multi-factor/duo-setup.php
+  - https://www.sjsu.edu/it/services/support/it-service-desk/first-time-login.php
+- question: How do I back up Duo so I don't lose it if my phone breaks?
+  category: LOGIN_MFA
+  expected:
+  - https://www.sjsu.edu/it/security/multi-factor/duo-setup.php
+  - https://blogs.sjsu.edu/informationtechnology/2023/03/30/sjsu-it-tips-bringing-duo-to-a-new-device/
+- question: I'm a new student and need to verify my identity before choosing a password. What are the steps?
+  category: LOGIN_MFA
+  expected:
+  - https://www.sjsu.edu/it/services/support/it-service-desk/first-time-login.php
+- question: I need my Duo device changed. Do I have to go to the service desk in person?
+  category: LOGIN_MFA
+  expected:
+  - https://www.sjsu.edu/it/services/support/it-service-desk/index.php
+  note: >-
+    The "in person or video visit with photo ID" rule is only on the IT Service Desk page,
+    whose chunk is mostly opening-hours tables. The blog post about moving Duo to a new
+    device ranks first instead; it also sends the student to the Service Desk for a Duo
+    reset. In the app this message routes to Escalation anyway (new phone, can't approve
+    Duo), which gives the identity-verification steps.
+# --- WIFI_VPN ----------------------------------------------------------------------
+- question: How do I connect my Windows laptop to eduroam?
+  category: WIFI_VPN
+  expected:
+  - https://www.sjsu.edu/it/docs/connectivity/wifi_windows.pdf
+- question: Which Wi-Fi network should students use on campus?
+  category: WIFI_VPN
+  expected:
+  - https://www.sjsu.edu/it/services/network/wifi-access.php
+- question: My PlayStation can't join the campus Wi-Fi. How do I register it?
+  category: WIFI_VPN
+  expected:
+  - https://www.sjsu.edu/it/services/network/wifi-access.php
+- question: Do I need the VPN to reach a department file share from home?
+  category: WIFI_VPN
+  expected:
+  - https://www.sjsu.edu/it/services/network/vpn.php
+- question: Where do I download the SJSU VPN client?
+  category: WIFI_VPN
+  expected:
+  - https://www.sjsu.edu/it/services/network/vpn.php
+- question: Should I sign in to eduroam with my Tower ID or my email address?
+  category: WIFI_VPN
+  expected:
+  - https://www.sjsu.edu/it/services/network/wifi-access.php
+  - https://www.sjsu.edu/it/docs/connectivity/wifi_windows.pdf
+# --- CANVAS_SOFTWARE ---------------------------------------------------------------
+- question: Is Adobe Creative Cloud free for students?
+  category: CANVAS_SOFTWARE
+  expected:
+  - https://www.sjsu.edu/adobe/creative-cloud/support/adobe-creative-cloud-frequently-asked-questions.php
+- question: Adobe keeps telling me to start a free trial. What should I do?
+  category: CANVAS_SOFTWARE
+  expected:
+  - https://www.sjsu.edu/adobe/creative-cloud/support/adobe-creative-cloud-frequently-asked-questions.php
+- question: How do I request access to Adobe Creative Cloud?
+  category: CANVAS_SOFTWARE
+  expected:
+  - https://www.sjsu.edu/adobe/creative-cloud/access/index.php
+  - https://www.sjsu.edu/adobe/creative-cloud/support/adobe-creative-cloud-frequently-asked-questions.php
+- question: Canvas pages aren't loading right. Which browser works best?
+  category: CANVAS_SOFTWARE
+  expected:
+  - https://www.sjsu.edu/cfeti/teaching-resources/software/canvas/student-resources/index.php
+- question: Where do I log in to Canvas as a student?
+  category: CANVAS_SOFTWARE
+  expected:
+  - https://www.sjsu.edu/cfeti/teaching-resources/software/canvas/student-resources/index.php
+# --- GENERAL -----------------------------------------------------------------------
+- question: What hours is the IT Service Desk phone line open?
+  category: null
+  expected:
+  - https://www.sjsu.edu/it/services/support/it-service-desk/index.php

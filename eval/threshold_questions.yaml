@@ -1,0 +1,43 @@
+# Questions for calibrating RETRIEVAL_MIN_SCORE (eval/calibrate_threshold.py).
+# None of these repeat eval/retrieval_cases.yaml, so the cutoff is not tuned on the eval set.
+# in_scope: the three areas TechAssist covers, retrieved with their category (as Knowledge does).
+# off_topic: things students ask that TechAssist does not cover, retrieved with no filter,
+# which gives each its highest possible score (the worst case).
+in_scope:
+- question: Duo push notifications aren't showing up on my phone.
+  category: LOGIN_MFA
+- question: I forgot my SJSUOne password and can't sign in.
+  category: LOGIN_MFA
+- question: How do I add a second phone or a tablet to Duo?
+  category: LOGIN_MFA
+- question: Where is the multi-factor authentication profile page?
+  category: LOGIN_MFA
+- question: My laptop won't connect to eduroam.
+  category: WIFI_VPN
+- question: Is SJSU_guest OK for students to use?
+  category: WIFI_VPN
+- question: The VPN client asks me to pick a group. Which one is for students?
+  category: WIFI_VPN
+- question: Can I use eduroam when I visit another university?
+  category: WIFI_VPN
+- question: Photoshop says my SJSU license isn't active.
+  category: CANVAS_SOFTWARE
+- question: How do I install Adobe Illustrator on my own laptop?
+  category: CANVAS_SOFTWARE
+- question: Canvas is acting strange. Should I clear my browser cache?
+  category: CANVAS_SOFTWARE
+- question: Who do I email if Adobe Creative Cloud isn't working?
+  category: CANVAS_SOFTWARE
+off_topic:
+- question: How do I appeal a grade?
+- question: Where can I buy a parking permit?
+- question: When does financial aid get disbursed this semester?
+- question: How do I apply for on-campus housing?
+- question: What time does the dining commons open on weekends?
+- question: How do I order an official transcript?
+- question: Can you recommend a good laptop for engineering majors?
+- question: How do I get student tickets for the football game?
+- question: What's the deadline to add a class?
+- question: How do I join a fraternity or sorority?
+- question: Where is the counseling center?
+- question: Can you help me write my history essay?

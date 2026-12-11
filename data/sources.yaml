@@ -1,0 +1,104 @@
+# Official SJSU pages indexed by Spartan TechAssist.
+# Edit title/url/category by hand; `python -m techassist.rag.ingest fetch` fills in
+# final_url, slug, kind, chars, fetched and status.
+sources:
+- title: Setting up Duo Mobile MFA
+  url: https://www.sjsu.edu/it/security/multi-factor/duo-setup.php
+  category: LOGIN_MFA
+  final_url: https://www.sjsu.edu/it/security/multi-factor/duo-setup.php
+  page_title: Setting up Duo Mobile MFA | Information Technology
+  slug: it-security-multi-factor-duo-setup
+  kind: html
+  chars: 5069
+  fetched: '2026-12-10'
+  status: ok
+- title: Login for the First Time
+  url: https://www.sjsu.edu/it/services/support/it-service-desk/first-time-login.php
+  category: LOGIN_MFA
+  final_url: https://www.sjsu.edu/it/services/support/it-service-desk/first-time-login.php
+  page_title: Login for the First Time | Information Technology
+  slug: it-services-support-it-service-desk-first-time-login
+  kind: html
+  chars: 9833
+  fetched: '2026-12-10'
+  status: ok
+- title: 'SJSU IT Tips: Bringing Duo to a New Device'
+  url: https://blogs.sjsu.edu/informationtechnology/2023/03/30/sjsu-it-tips-bringing-duo-to-a-new-device/
+  category: LOGIN_MFA
+  final_url: https://blogs.sjsu.edu/informationtechnology/2023/03/30/sjsu-it-tips-bringing-duo-to-a-new-device/
+  page_title: SJSU IT Tips &#8211; Bringing Duo to a New Device / SJSU IT Blog
+  slug: informationtechnology-2023-03-30-sjsu-it-tips-bringing-duo-to-a-new-device
+  kind: html
+  chars: 1521
+  fetched: '2026-12-10'
+  status: ok
+- title: Internet and Network Access
+  url: https://www.sjsu.edu/it/services/network/wifi-access.php
+  category: WIFI_VPN
+  final_url: https://www.sjsu.edu/it/services/network/wifi-access.php
+  page_title: Internet and Network Access | Information Technology
+  slug: it-services-network-wifi-access
+  kind: html
+  chars: 2190
+  fetched: '2026-12-10'
+  status: ok
+- title: Wi-Fi Set Up Guide for Windows Devices on eduroam (PDF)
+  url: https://www.sjsu.edu/it/docs/connectivity/wifi_windows.pdf
+  category: WIFI_VPN
+  final_url: https://www.sjsu.edu/it/docs/connectivity/wifi_windows.pdf
+  page_title: ''
+  slug: it-docs-connectivity-wifi-windows-pdf
+  kind: pdf
+  chars: 444
+  fetched: '2026-12-10'
+  status: ok
+- title: Virtual Private Network (VPN)
+  url: https://www.sjsu.edu/it/services/network/vpn.php
+  category: WIFI_VPN
+  final_url: https://www.sjsu.edu/it/services/network/vpn.php
+  page_title: Virtual Private Network (VPN) | Information Technology
+  slug: it-services-network-vpn
+  kind: html
+  chars: 1369
+  fetched: '2026-12-10'
+  status: ok
+- title: Access Adobe Creative Cloud for SJSU
+  url: https://www.sjsu.edu/adobe/creative-cloud/access/index.php
+  category: CANVAS_SOFTWARE
+  final_url: https://www.sjsu.edu/adobe/creative-cloud/access/index.php
+  page_title: Access Adobe Creative Cloud for SJSU | Adobe Creative Campus
+  slug: adobe-creative-cloud-access
+  kind: html
+  chars: 1289
+  fetched: '2026-12-10'
+  status: ok
+- title: Adobe Creative Cloud FAQs
+  url: https://www.sjsu.edu/adobe/creative-cloud/support/adobe-creative-cloud-frequently-asked-questions.php
+  category: CANVAS_SOFTWARE
+  final_url: https://www.sjsu.edu/adobe/creative-cloud/support/adobe-creative-cloud-frequently-asked-questions.php
+  page_title: Adobe Creative Cloud FAQs | Adobe Creative Campus
+  slug: adobe-creative-cloud-support-adobe-creative-cloud-frequently-asked-questions
+  kind: html
+  chars: 1543
+  fetched: '2026-12-10'
+  status: ok
+- title: Canvas Student Resources
+  url: https://www.sjsu.edu/cfeti/teaching-resources/software/canvas/student-resources/index.php
+  category: CANVAS_SOFTWARE
+  final_url: https://www.sjsu.edu/cfeti/teaching-resources/software/canvas/student-resources/index.php
+  page_title: Canvas Student Resources | Center for Faculty Excellence and Teaching Innovation
+  slug: cfeti-teaching-resources-software-canvas-student-resources
+  kind: html
+  chars: 727
+  fetched: '2026-12-10'
+  status: ok
+- title: IT Service Desk Help
+  url: https://www.sjsu.edu/it/services/support/it-service-desk/index.php
+  category: GENERAL
+  final_url: https://www.sjsu.edu/it/services/support/it-service-desk/index.php
+  page_title: IT Service Desk Help - Information Technology | Information Technology
+  slug: it-services-support-it-service-desk
+  kind: html
+  chars: 1928
+  fetched: '2026-12-10'
+  status: ok

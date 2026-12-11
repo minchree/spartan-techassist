@@ -1,0 +1,30 @@
+# Adobe Creative Cloud FAQs
+
+## Find answers to the Frequently Asked Questions on Adobe Creative Cloud:
+
+## What's included with Adobe Creative Cloud?
+
+Here is a list of the many apps that are included with Adobe CC.
+
+## Do I have to pay for Adobe CC?
+
+SJSU offers the Adobe Creative Cloud, a collection of professional Adobe apps free of cost for SJSU students, faculty and staff. It is meant to be used for the SJSU-related activities and not for personal/commercial use.
+
+## How can I get access to the Adobe Creative Cloud software?
+
+To request access, please fill out the Adobe CC access form. \*\*Note: Only current faculty, staff and currently enrolled SJSU students during the given
+                     semester are eligible to receive access.
+
+## How do I install the Adobe CC software and get started with it?
+
+Once you get the confirmation mail, kindly follow the steps mentioned in the guide: Adobe-installation to install the software and to start using it. Please mail us on cfeti@sjsu.edu if you run into trouble.
+
+## What to do if you see 'Start Trial' or purchase option inside the Adobe CC?
+
+If you see trial, then your Adobe CC is running on your personal SJSU account and not on the free enterprise account. If so, logout of the your account and login with the enterprise account by following the steps after step 4 mentioned in the Adobe Install Guide.
+
+## How can I get additional support?
+
+Visit the support page for options available to you.
+
+If you did not find an answer to your question, email us at cfeti@sjsu.edu.

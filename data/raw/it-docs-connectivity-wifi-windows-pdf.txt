@@ -1,0 +1,12 @@
+Wi-Fi Set Up Guide for Windows Devices on eduroam 
+This guide demonstrates how to conﬁgure Windows devices for the eduroam WiFi network.  
+First time setup:  
+1. Find the WiFi icon in your system tray on the bottom of your screen and click it. 
+ 
+2. Click on eduroam and click Connect.
+
+3. If prompted to trust the network, click Connect again. 
+ 
+4. Enter your SJSU email address and password. 
+ 
+You should now be on the eduroam WiFi network.

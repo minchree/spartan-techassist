@@ -19,8 +19,8 @@ from dotenv import load_dotenv
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 
 DEFAULT_MODEL = "claude-opus-5-5"
-# Placeholder until Phase 2 calibrates it; see eval/results/threshold.md.
-DEFAULT_MIN_SCORE = 0.35
+# Calibrated in Phase 2 on 12 in-scope and 12 off-topic questions; see eval/results/threshold.md.
+DEFAULT_MIN_SCORE = 0.40
 DEFAULT_TOP_K = 4
 EFFORT_LEVELS = ("low", "medium", "high", "xhigh", "max")
 TICKET_BACKENDS = ("simulated", "github")
