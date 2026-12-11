@@ -6,8 +6,8 @@ same index (same IDs, text, metadata, and the same answers to the same questions
 
 import pytest
 
-from techassist.rag.ingest import build_index, load_sources
-from techassist.rag.retrieve import open_client, retrieve
+from techassist.rag.ingest import build_index, ensure_index, load_sources
+from techassist.rag.retrieve import create_collection, open_client, retrieve
 
 QUESTIONS = [
     "Duo is not sending me a code",
@@ -62,3 +62,24 @@ def test_rebuild_is_identical(two_builds):
         rb = retrieve(question, k=4, collection=b)
         assert [p.chunk_id for p in ra] == [p.chunk_id for p in rb]
         assert [p.score for p in ra] == pytest.approx([p.score for p in rb], abs=1e-6)
+
+
+# --- First start on a fresh server (Streamlit Community Cloud) ----------------------------
+
+
+@pytest.fixture(scope="module")
+def one_source():
+    return [s for s in load_sources() if s.get("status") == "ok"][:1]
+
+
+def test_first_start_builds_a_missing_index_once(tmp_path, one_source):
+    counts = ensure_index(tmp_path, "kb-first", one_source)
+    assert counts and sum(counts.values()) > 0
+    assert ensure_index(tmp_path, "kb-first", one_source) is None  # already there: left alone
+    assert open_client(tmp_path).get_collection("kb-first").count() == sum(counts.values())
+
+
+def test_first_start_fills_an_empty_collection(tmp_path, one_source):
+    create_collection(open_client(tmp_path), "kb-first")
+    counts = ensure_index(tmp_path, "kb-first", one_source)
+    assert counts and sum(counts.values()) > 0

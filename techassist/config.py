@@ -24,6 +24,9 @@ DEFAULT_MIN_SCORE = 0.40
 DEFAULT_TOP_K = 4
 EFFORT_LEVELS = ("low", "medium", "high", "xhigh", "max")
 TICKET_BACKENDS = ("simulated", "github")
+# Where star ratings go: a local CSV only, or also one GitHub issue (a hosted app's disk
+# is wiped on restart). See techassist/ratings.py.
+FEEDBACK_BACKENDS = ("file", "github")
 
 _REPO_PATTERN = re.compile(r"^[A-Za-z0-9-]+/[A-Za-z0-9._-]+$")
 
@@ -48,6 +51,7 @@ class Settings:
     simulated_tickets_path: Path
     feedback_path: Path
     latency_log_path: Path
+    feedback_backend: str = "file"
     parse_problems: tuple[str, ...] = field(default=(), repr=False)
 
     def problems(self) -> list[str]:
@@ -56,21 +60,31 @@ class Settings:
         if self.anthropic_credentials is None:
             found.append(
                 "No Anthropic credentials found. Run `ant auth login`, or set "
-                "ANTHROPIC_API_KEY in .env. Steps: docs/SETUP_KEYS.md."
+                "ANTHROPIC_API_KEY in .env (in the app's Secrets on Streamlit Community "
+                "Cloud). Steps: docs/SETUP_KEYS.md."
             )
         found.extend(self.parse_problems)
         if self.ticket_backend not in TICKET_BACKENDS:
             found.append(
                 f"TICKET_BACKEND must be 'simulated' or 'github' (got '{self.ticket_backend}')."
             )
-        if self.ticket_backend == "github":
+        if self.feedback_backend not in FEEDBACK_BACKENDS:
+            found.append(
+                f"FEEDBACK_BACKEND must be 'file' or 'github' (got '{self.feedback_backend}')."
+            )
+        uses_github = " and ".join(
+            f"{name}=github" for name, value in (("TICKET_BACKEND", self.ticket_backend),
+                                                 ("FEEDBACK_BACKEND", self.feedback_backend))
+            if value == "github"
+        )
+        if uses_github:
             if not self.github_token:
                 found.append(
-                    "TICKET_BACKEND=github needs GITHUB_TOKEN in .env. Steps: docs/SETUP_KEYS.md."
+                    f"{uses_github} needs GITHUB_TOKEN in .env. Steps: docs/SETUP_KEYS.md."
                 )
             if not self.github_tickets_repo:
                 found.append(
-                    "TICKET_BACKEND=github needs GITHUB_TICKETS_REPO in .env, as owner/name."
+                    f"{uses_github} needs GITHUB_TICKETS_REPO in .env, as owner/name."
                 )
             elif not _REPO_PATTERN.match(self.github_tickets_repo):
                 found.append(
@@ -149,6 +163,7 @@ def load_settings(env: Mapping[str, str] | None = None) -> Settings:
         simulated_tickets_path=path("SIMULATED_TICKETS_PATH", "data/simulated_tickets.json"),
         feedback_path=path("FEEDBACK_PATH", "data/feedback.csv"),
         latency_log_path=path("LATENCY_LOG_PATH", "data/latency.csv"),
+        feedback_backend=text("FEEDBACK_BACKEND", "file").lower(),
         parse_problems=tuple(problems),
     )
 

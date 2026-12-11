@@ -45,7 +45,8 @@ RUNS_DIR = RESULTS_DIR / "runs"
 SUMMARY_PATH = RESULTS_DIR / "summary.md"
 SPOT_CHECK_PATH = RESULTS_DIR / "spot_check.md"
 # Ratings from the tester sessions (eval/satisfaction_protocol.md). The app writes them here
-# when FEEDBACK_PATH points at this file, so ratings from building and testing never count.
+# when FEEDBACK_PATH points at this file, so ratings from building and testing never count;
+# `python -m eval.pull_ratings` adds the hosted app's ratings from GitHub.
 TESTER_RATINGS_PATH = RESULTS_DIR / "tester_ratings.csv"
 CAUSES_PATH = PROJECT_ROOT / "eval" / "miss_causes.yaml"
 SPOT_CHECK_SIZE = 5

@@ -120,6 +120,7 @@ Every setting lives in `.env` (gitignored) and is read in one place, `techassist
 | `CHROMA_COLLECTION` | `sjsu_it` | Chroma collection name |
 | `SIMULATED_TICKETS_PATH` | `data/simulated_tickets.json` | The simulated ticket store (gitignored) |
 | `FEEDBACK_PATH` | `data/feedback.csv` | Star ratings, with category and route but no message text (gitignored) |
+| `FEEDBACK_BACKEND` | `file` | `file` keeps ratings only in `FEEDBACK_PATH`; `github` also saves each one as a comment on the "TechAssist tester ratings" issue in the tickets repo, for the hosted app |
 | `LATENCY_LOG_PATH` | `data/latency.csv` | Time to answer for every turn, with its route and no message text (gitignored) |
 
 ## Commands
@@ -136,8 +137,13 @@ Run each from the project folder.
 | Recalibrate the retrieval cutoff. Writes `eval/results/threshold.md` | `.venv\Scripts\python -m eval.calibrate_threshold` |
 | End-to-end evaluation: 24 invented students through the real graph, about $0.75 of model calls, simulated tickets only | `.venv\Scripts\python -m eval.run_eval` |
 | Rebuild `eval/results/summary.md` from saved runs and tester ratings, with no model calls | `.venv\Scripts\python -m eval.run_eval --summary-only` |
+| Copy the hosted app's star ratings from GitHub into the tester ratings file (see `eval/satisfaction_protocol.md`) | `.venv\Scripts\python -m eval.pull_ratings` |
 | Run the ticket MCP server on its own (stdio) | `.venv\Scripts\python -m mcp_server.ticket_server` |
 | Retake the screenshots (installs its browser the first time; with `TICKET_BACKEND=github` it files two real issues) | `.venv\Scripts\python -m playwright install chromium`, then `.venv\Scripts\python scripts\capture_screens.py` |
+
+## Sharing the app
+
+The app runs on your own computer by default. To give teammates a permanent link, deploy it to Streamlit Community Cloud (free hosting): [docs/DEPLOY.md](docs/DEPLOY.md) walks through the Claude API key and its spending limit, the deploy settings, making the app private and inviting viewers by email, and collecting star ratings. The hosted app builds its knowledge base from `data/raw/` on its first start and updates itself on every push to `main`.
 
 ## Tickets and MCP
 

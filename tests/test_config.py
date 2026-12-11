@@ -74,6 +74,30 @@ def test_github_repo_must_be_owner_slash_name(no_profile):
     assert any("owner/name" in p for p in problems)
 
 
+def test_ratings_stay_in_a_local_file_by_default(no_profile):
+    assert load_settings(no_profile).feedback_backend == "file"
+
+
+def test_unknown_feedback_backend_is_reported(no_profile):
+    env = {**no_profile, "ANTHROPIC_API_KEY": "k", "FEEDBACK_BACKEND": "sheets"}
+    assert any("FEEDBACK_BACKEND" in p for p in load_settings(env).problems())
+
+
+def test_github_ratings_need_token_and_repo(no_profile):
+    env = {**no_profile, "ANTHROPIC_API_KEY": "k", "FEEDBACK_BACKEND": "github"}
+    problems = load_settings(env).problems()
+    assert any("GITHUB_TOKEN" in p and "FEEDBACK_BACKEND" in p for p in problems)
+    assert any("GITHUB_TICKETS_REPO" in p for p in problems)
+
+
+def test_github_ratings_with_simulated_tickets_is_ready(no_profile):
+    env = {**no_profile, "ANTHROPIC_API_KEY": "k", "FEEDBACK_BACKEND": "github",
+           "GITHUB_TOKEN": "t", "GITHUB_TICKETS_REPO": "student/tickets"}
+    s = load_settings(env)
+    assert s.ticket_backend == "simulated"
+    assert s.problems() == []
+
+
 def test_bad_min_score_falls_back_and_is_reported(no_profile):
     env = {**no_profile, "ANTHROPIC_API_KEY": "k", "RETRIEVAL_MIN_SCORE": "high"}
     s = load_settings(env)

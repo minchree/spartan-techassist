@@ -1,5 +1,6 @@
 # Secrets: keys live only here, never in git
 .env
+.streamlit/secrets.toml
 
 # Local environment and caches
 .venv/

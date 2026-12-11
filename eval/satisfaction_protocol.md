@@ -26,6 +26,10 @@ Each tester session costs about $0.10 in Claude usage.
 
 3. Have the three task cards below ready, printed or on a second screen.
 
+Testing remotely instead? Use the hosted app ([docs/DEPLOY.md](../docs/DEPLOY.md)) with
+`TICKET_BACKEND = "simulated"` and `FEEDBACK_BACKEND = "github"` in its Secrets, invite the
+tester by email, and read the script over a call. Steps 1 and 2 aren't needed.
+
 ## With each tester (10 minutes)
 
 ### Minute 0 to 1: introduction
@@ -78,7 +82,11 @@ report's discussion of results.
 
 1. Check the ratings file. `eval/results/tester_ratings.csv` has one row per rating: the time,
    the rating, the category and the route the conversation took. It never holds what anyone
-   typed.
+   typed. If any tester used the hosted app, copy those ratings in first:
+
+   ```powershell
+   .venv\Scripts\python -m eval.pull_ratings
+   ```
 
 2. Rebuild the summary, so the User satisfaction row shows the average and the number of
    ratings:

@@ -9,11 +9,13 @@ import csv
 from pathlib import Path
 
 import pytest
+import streamlit as st
 from streamlit.testing.v1 import AppTest
 
-from techassist import llm, mcp_client
+from techassist import llm, mcp_client, ratings
 from techassist.agents.intake import IntakeDetails, IntakeResult
 from techassist.agents.workflow import TicketDraft
+from techassist.rag import ingest
 from techassist.rag import retrieve as rag
 from techassist.rag.retrieve import Passage
 from techassist.tickets import TicketResult
@@ -91,6 +93,7 @@ def fake_agents(monkeypatch):
     monkeypatch.setattr(llm, "parse_structured", parse_structured)
     monkeypatch.setattr(llm, "generate_text", generate_text)
     monkeypatch.setattr(rag, "retrieve", lambda *a, **k: [VPN, DESK])
+    monkeypatch.setattr(ingest, "ensure_index", lambda *a, **k: None)  # never build data/chroma
     return prompts
 
 
@@ -267,6 +270,57 @@ def test_that_fixed_it_resolves_and_saves_a_rating_without_message_text(app, log
     rows = list(csv.DictReader(logs["feedback"].open(encoding="utf-8")))
     assert rows[0]["rating"] == "4" and rows[0]["category"] == "WIFI_VPN"
     assert "VPN is broken" not in logs["feedback"].read_text(encoding="utf-8")
+
+
+def rate_five_stars_with_github_ratings(monkeypatch, store) -> AppTest:
+    monkeypatch.setenv("FEEDBACK_BACKEND", "github")
+    monkeypatch.setenv("GITHUB_TOKEN", "github_pat_test_value_not_real")
+    monkeypatch.setenv("GITHUB_TICKETS_REPO", "student/tickets")
+    monkeypatch.setattr(ratings, "github_store", lambda *a: store)
+    at = AppTest.from_file(APP, default_timeout=30)
+    at.run()
+    ask(at, "my VPN is broken")
+    at.button(key="fixed-1").click().run()
+    at.feedback[0].set_value(4).run()  # the fifth star
+    return at
+
+
+def test_hosted_ratings_also_go_to_github(no_credentials, logs, fake_agents, fake_tickets,
+                                          monkeypatch):
+    class Store:
+        added = []
+
+        def add(self, row):
+            self.added.append(row)
+
+    at = rate_five_stars_with_github_ratings(monkeypatch, Store())
+    assert not at.exception
+    assert [(r["rating"], r["category"]) for r in Store.added] == [(5, "WIFI_VPN")]
+
+
+def test_a_github_rating_failure_keeps_the_local_rating(no_credentials, logs, fake_agents,
+                                                       fake_tickets, monkeypatch):
+    class Broken:
+        def add(self, row):
+            raise ratings.RatingsError("Couldn't reach GitHub (ConnectError).")
+
+    at = rate_five_stars_with_github_ratings(monkeypatch, Broken())
+    assert not at.exception
+    assert "You rated this conversation 5 out of 5" in all_text(at)
+    rows = list(csv.DictReader(logs["feedback"].open(encoding="utf-8")))
+    assert [r["rating"] for r in rows] == ["5"]
+
+
+def test_first_load_builds_a_missing_knowledge_base(no_credentials, logs, fake_agents,
+                                                    fake_tickets, monkeypatch, tmp_path):
+    calls = []
+    monkeypatch.setenv("CHROMA_PATH", str(tmp_path / "chroma"))
+    monkeypatch.setattr(ingest, "ensure_index", lambda *a, **k: calls.append(a))
+    st.cache_resource.clear()  # get_graph runs once per process; make this load the first
+    at = AppTest.from_file(APP, default_timeout=30)
+    at.run()
+    assert not at.exception
+    assert calls == [(tmp_path / "chroma", "sjsu_it")]
 
 
 def test_try_again_asks_for_one_more_detail(app):

@@ -302,6 +302,23 @@ def build_index(sources: list[dict], chroma_path: Path, collection_name: str) ->
     return counts
 
 
+def ensure_index(chroma_path: Path, collection_name: str,
+                 sources: list[dict] | None = None) -> dict[str, int] | None:
+    """Build the index from the committed page text if it is missing or empty.
+
+    A fresh server (Streamlit Community Cloud) starts without data/chroma, which is
+    gitignored. Returns the chunk counts when it built the index, None when one was there.
+    """
+    from techassist.rag.retrieve import open_client
+
+    client = open_client(chroma_path)
+    if collection_name in {c.name for c in client.list_collections()}:
+        if client.get_collection(collection_name).count() > 0:
+            return None
+    return build_index(load_sources() if sources is None else sources, chroma_path,
+                       collection_name)
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("command", choices=["fetch", "build"])

@@ -19,15 +19,15 @@ from pathlib import Path
 
 import streamlit as st
 
-from techassist import mcp_client
+from techassist import mcp_client, ratings
 from techassist.agents import replies
 from techassist.config import load_settings
-from techassist.graph import build_graph, run_turn
 from techassist.privacy import redact
+from techassist.rag import ingest
 from techassist.rag import retrieve as rag
 from techassist.state import CATEGORY_LABELS
 from techassist.tickets import EDIT_LABELS, FIELD_LABELS, REQUIRED_EDITS
-from techassist.turnlog import log_feedback, log_turn
+from techassist.turnlog import log_turn
 
 ROOT = Path(__file__).resolve().parent
 MARK_SVG = (ROOT / "assets" / "mark.svg").read_text(encoding="utf-8")
@@ -80,15 +80,26 @@ CANCELLED = "Okay, I didn't send it, so no ticket was created. Ask another quest
 REDACTED_AS = {"password": "a password", "Duo code": "a Duo code", "SJSU ID": "an SJSU ID"}
 
 
-@st.cache_resource
+@st.cache_resource(show_spinner=False)  # main() shows its own message
 def get_graph():
     """One compiled graph per server process; each browser session is its own thread.
 
     Opening the index and loading the embedding model take about two seconds, so the first
-    page load does it here instead of the first student's question.
+    page load does it here instead of the first student's question. A new server (Streamlit
+    Community Cloud) has no data/chroma, so that first load also builds the index from the
+    committed page text in data/raw.
+
+    The graph is imported here, not at the top: loading the Anthropic SDK and LangGraph takes
+    about ten seconds, and at the top of the script it left the first page blank that long.
     """
+    from techassist.graph import build_graph
+
     graph = build_graph()
+    settings = load_settings()
     try:
+        built = ingest.ensure_index(settings.chroma_path, settings.chroma_collection)
+        if built:
+            log.warning("Built the knowledge base: %d chunks", sum(built.values()))
         rag.retrieve("warm up", k=1)
     except Exception:  # Knowledge explains a missing index when it is asked
         log.warning("Knowledge base not ready")
@@ -156,15 +167,17 @@ def save_rating(index: int) -> None:
     message = st.session_state.messages[index]
     message["rated"] = choice + 1  # st.feedback("stars") returns 0-4
     try:
-        log_feedback(load_settings().feedback_path, message["rated"], message.get("category"),
-                     message.get("route_trace", []))
-    except OSError:
-        log.warning("Could not write the rating to the feedback log")
+        ratings.record_rating(load_settings(), message["rated"], message.get("category"),
+                              message.get("route_trace", []))
+    except (OSError, ratings.RatingsError) as error:  # neither message holds a secret
+        log.warning("Could not save the rating: %s", error)
 
 
 def run_request(message: str | None, action: str | None, settings,
                 edits: dict | None = None) -> dict:
     """Run one turn through the graph and turn the result into a chat message."""
+    from techassist.graph import run_turn  # already loaded by get_graph()
+
     try:
         turn = run_turn(get_graph(), st.session_state.thread_id, message=message, action=action,
                         ticket_edits=edits)
@@ -542,7 +555,11 @@ def main() -> None:
     st.session_state.setdefault("messages", [])
     st.session_state.setdefault("thread_id", uuid.uuid4().hex)
     settings = load_settings()
-    get_graph()
+    # Instant once cached. The first load after a server starts imports the graph, and on a new
+    # server it also builds the knowledge base, so say so (st.spinner waits half a second).
+    with st.spinner("Getting TechAssist ready. On a new server this takes about a minute.",
+                    show_time=True):
+        get_graph()
 
     # st.bottom pins the notice and the input to the window's foot wherever it is called.
     with st.bottom:
