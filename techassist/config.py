@@ -45,6 +45,7 @@ class Settings:
     chroma_collection: str
     simulated_tickets_path: Path
     feedback_path: Path
+    latency_log_path: Path
     parse_problems: tuple[str, ...] = field(default=(), repr=False)
 
     def problems(self) -> list[str]:
@@ -143,6 +144,7 @@ def load_settings(env: Mapping[str, str] | None = None) -> Settings:
         chroma_collection=text("CHROMA_COLLECTION", "sjsu_it"),
         simulated_tickets_path=path("SIMULATED_TICKETS_PATH", "data/simulated_tickets.json"),
         feedback_path=path("FEEDBACK_PATH", "data/feedback.csv"),
+        latency_log_path=path("LATENCY_LOG_PATH", "data/latency.csv"),
         parse_problems=tuple(problems),
     )
 

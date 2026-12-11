@@ -12,8 +12,9 @@ langchain-core==1.9.3
 langgraph-sdk==0.4.15
 langsmith==0.16.10
 
-# LLM
+# LLM (pydantic defines the structured outputs for Intake and ticket drafting)
 anthropic==2.20.0
+pydantic==2.14.4
 
 # RAG: vector store + default ONNX embeddings (all-MiniLM-L6-v2), page extraction
 chromadb==1.5.9

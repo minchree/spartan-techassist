@@ -11,6 +11,7 @@ __pycache__/
 data/chroma/
 data/simulated_tickets.json
 data/feedback.csv
+data/latency.csv
 
 # Local tool state
 .claude/
