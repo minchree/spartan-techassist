@@ -375,14 +375,19 @@ def render_actions(index: int, message: dict) -> None:
             )
 
 
-def render_rating(index: int, message: dict) -> None:
+def render_rating(index: int, message: dict, ask: bool = False) -> None:
+    """1-5 stars after a resolved answer or a created ticket, saved without message text.
+
+    `ask` adds a line asking for the rating, for replies that don't ask for it themselves."""
     rated = message.get("rated")
     if rated:
-        # Once rated, a fixed record replaces the widget: one rating per resolved conversation.
+        # Once rated, a fixed record replaces the widget: one rating per message.
         # (Disabling st.feedback instead clears its stars in Streamlit 1.68.)
         stars = "★" * rated + "☆" * (5 - rated)
         st.caption(f"{stars}  Thanks. You rated this conversation {rated} out of 5.")
         return
+    if ask:
+        st.caption("How did TechAssist do? Rate this conversation.")
     st.feedback("stars", key=f"rating-{index}", on_change=save_rating, args=(index,))
 
 
@@ -462,7 +467,9 @@ def render_assistant(index: int, message: dict, cutoff: float, latest: bool) -> 
         if latest:
             render_actions(index, message)
         if kind == "resolved":
-            render_rating(index, message)
+            render_rating(index, message)  # the reply itself asks for the rating
+        elif kind in ("ticket_created", "escalation") and message.get("ticket"):
+            render_rating(index, message, ask=True)
 
 
 def render_sidebar(settings) -> None:

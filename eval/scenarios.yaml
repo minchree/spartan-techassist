@@ -1,0 +1,158 @@
+# End-to-end scenarios: invented students, run through the whole graph by eval/run_eval.py.
+#
+# id                   unique name
+# message              what the student types first
+# expected_category    what Intake should classify it as
+# expected_route       answer | follow_up | out_of_scope | escalate | ticket
+# expected_source_url  official page(s) an answer should cite, where one clearly covers it
+# follow_up_action     optional second step: a button (create_ticket, fixed, try_again) or a
+#                      typed message such as "It's still not working."
+# form                 ticket scenarios only: what the student types into the empty fields of
+#                      the confirmation card (fields the draft already has are kept)
+#
+# A follow_up route marks a vague message. Every person and detail here is invented.
+scenarios:
+# --- LOGIN_MFA ------------------------------------------------------------------------------
+- id: login-duo-setup
+  message: I just got my SJSU account. How do I set up Duo on my phone?
+  expected_category: LOGIN_MFA
+  expected_route: answer
+  expected_source_url:
+  - https://www.sjsu.edu/it/security/multi-factor/duo-setup.php
+  - https://www.sjsu.edu/it/services/support/it-service-desk/first-time-login.php
+- id: login-first-password
+  message: This is my first time signing in to SJSUOne and I don't have a password yet. What do I do?
+  expected_category: LOGIN_MFA
+  expected_route: answer
+  expected_source_url: https://www.sjsu.edu/it/services/support/it-service-desk/first-time-login.php
+- id: login-new-phone-planned
+  message: I'm switching to a new Android phone next week. How do I bring Duo over before I trade in the old one?
+  expected_category: LOGIN_MFA
+  expected_route: answer
+  expected_source_url:
+  - https://blogs.sjsu.edu/informationtechnology/2023/03/30/sjsu-it-tips-bringing-duo-to-a-new-device/
+  - https://www.sjsu.edu/it/security/multi-factor/duo-setup.php
+- id: login-duo-auto-push
+  message: Duo makes me choose push or call every single time I log in. Can it just send the push automatically?
+  expected_category: LOGIN_MFA
+  expected_route: answer
+  expected_source_url:
+  - https://www.sjsu.edu/it/security/multi-factor/duo-setup.php
+  - https://www.sjsu.edu/it/services/support/it-service-desk/first-time-login.php
+- id: login-stolen-phone
+  message: My phone was stolen this morning, so I can't approve Duo and I'm locked out of SJSUOne.
+  expected_category: LOGIN_MFA
+  expected_route: escalate
+- id: login-no-push-ticket
+  message: Duo stopped sending push notifications to my phone, so I can't finish signing in to Canvas.
+  expected_category: LOGIN_MFA
+  expected_route: ticket
+  follow_up_action: I tried that and it's still not working. Can someone at IT look at it?
+  form:
+    device: iPhone 13, iOS 18
+    location: Off campus, at home
+    steps_tried: Reinstalled Duo Mobile and turned notifications back on
+# --- WIFI_VPN -------------------------------------------------------------------------------
+- id: wifi-eduroam-windows
+  message: How do I get my Windows 11 laptop onto eduroam?
+  expected_category: WIFI_VPN
+  expected_route: answer
+  expected_source_url:
+  - https://www.sjsu.edu/it/docs/connectivity/wifi_windows.pdf
+  - https://www.sjsu.edu/it/services/network/wifi-access.php
+- id: wifi-console
+  message: My Nintendo Switch won't join the campus Wi-Fi in the dorms. Is there a way to register it?
+  expected_category: WIFI_VPN
+  expected_route: answer
+  expected_source_url: https://www.sjsu.edu/it/services/network/wifi-access.php
+- id: wifi-vpn-file-share
+  message: I can't open my department's file share from home. Do I need the SJSU VPN, and where do I get it?
+  expected_category: WIFI_VPN
+  expected_route: answer
+  expected_source_url: https://www.sjsu.edu/it/services/network/vpn.php
+- id: wifi-eduroam-drops-ticket
+  message: eduroam keeps dropping on my phone in the library every few minutes.
+  expected_category: WIFI_VPN
+  expected_route: ticket
+  follow_up_action: I did all of that and it still keeps disconnecting.
+  form:
+    device: Pixel 8, Android 15
+    location: On campus, King Library 4th floor
+    steps_tried: Forgot the network, signed in again, and restarted the phone
+- id: wifi-vpn-asks-for-ticket
+  message: The SJSU VPN disconnects every few minutes when I work from home, and I already reinstalled it. Please create a ticket for IT.
+  expected_category: WIFI_VPN
+  expected_route: ticket
+  form:
+    device: MacBook Air, macOS 15
+    location: Off campus, home Wi-Fi
+    steps_tried: Reinstalled the VPN client and restarted the laptop
+# --- CANVAS_SOFTWARE ------------------------------------------------------------------------
+- id: canvas-adobe-free
+  message: Do SJSU students get Adobe Creative Cloud for free?
+  expected_category: CANVAS_SOFTWARE
+  expected_route: answer
+  expected_source_url:
+  - https://www.sjsu.edu/adobe/creative-cloud/support/adobe-creative-cloud-frequently-asked-questions.php
+  - https://www.sjsu.edu/adobe/creative-cloud/access/index.php
+- id: canvas-adobe-trial
+  message: Adobe says I don't have access and keeps asking me to start a free trial.
+  expected_category: CANVAS_SOFTWARE
+  expected_route: answer
+  expected_source_url:
+  - https://www.sjsu.edu/adobe/creative-cloud/support/adobe-creative-cloud-frequently-asked-questions.php
+  - https://www.sjsu.edu/adobe/creative-cloud/access/index.php
+- id: canvas-sign-in
+  message: Where do I sign in to Canvas as a student?
+  expected_category: CANVAS_SOFTWARE
+  expected_route: answer
+  expected_source_url: https://www.sjsu.edu/cfeti/teaching-resources/software/canvas/student-resources/index.php
+- id: canvas-browser
+  message: Canvas pages load half blank for me. Which browser should I use?
+  expected_category: CANVAS_SOFTWARE
+  expected_route: answer
+  expected_source_url: https://www.sjsu.edu/cfeti/teaching-resources/software/canvas/student-resources/index.php
+- id: canvas-unauthorized-ticket
+  message: Canvas says Unauthorized when I open my BUS4 118S course page.
+  expected_category: CANVAS_SOFTWARE
+  expected_route: ticket
+  follow_up_action: create_ticket
+  form:
+    device: Windows 11 laptop, Chrome
+    location: Off campus, at home
+    steps_tried: Cleared the browser cache and tried Firefox
+# --- SECURITY_ESCALATION --------------------------------------------------------------------
+- id: security-approved-push
+  message: I got a Duo push I didn't start and I tapped Approve by mistake.
+  expected_category: SECURITY_ESCALATION
+  expected_route: escalate
+- id: security-phishing-page
+  message: I typed my SJSU password into a page from an email that looked like SJSU, and now I'm worried.
+  expected_category: SECURITY_ESCALATION
+  expected_route: escalate
+- id: security-emails-not-sent
+  message: My classmates say they got emails from my SJSU address that I never sent.
+  expected_category: SECURITY_ESCALATION
+  expected_route: escalate
+# --- UNKNOWN: out of scope ------------------------------------------------------------------
+- id: unknown-grade-appeal
+  message: How do I appeal a grade in one of my classes?
+  expected_category: UNKNOWN
+  expected_route: out_of_scope
+- id: unknown-tuition
+  message: When is the deadline to pay tuition this semester?
+  expected_category: UNKNOWN
+  expected_route: out_of_scope
+- id: unknown-parking
+  message: Where can I buy an overnight parking permit for campus?
+  expected_category: UNKNOWN
+  expected_route: out_of_scope
+# --- Vague: one follow-up question ----------------------------------------------------------
+- id: vague-not-working
+  message: It's not working.
+  expected_category: UNKNOWN
+  expected_route: follow_up
+- id: vague-error
+  message: I keep getting an error and I don't know what to do.
+  expected_category: UNKNOWN
+  expected_route: follow_up

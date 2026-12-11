@@ -1,0 +1,156 @@
+{
+  "tickets": [
+    {
+      "id": "SIM-0001",
+      "status": "open",
+      "created": "2026-12-10T22:23:46",
+      "labels": [
+        "LOGIN_MFA",
+        "priority-high",
+        "techassist"
+      ],
+      "fields": {
+        "title": "Lost or new phone: the student can't approve Duo",
+        "category": "LOGIN_MFA",
+        "description": "My phone was stolen this morning, so I can't approve Duo and I'm locked out of SJSUOne.",
+        "device_location": "Not stated",
+        "troubleshooting": "None yet: escalated straight away because of the risk.",
+        "priority": "High",
+        "next_step": "Verify the student's identity (in person or by video, with photo ID), then move Duo to the student's new phone."
+      }
+    },
+    {
+      "id": "SIM-0002",
+      "status": "open",
+      "created": "2026-12-10T22:23:59",
+      "labels": [
+        "LOGIN_MFA",
+        "priority-medium",
+        "techassist"
+      ],
+      "fields": {
+        "title": "Duo push notifications not arriving, blocking Canvas sign-in",
+        "category": "LOGIN_MFA",
+        "description": "The student is trying to sign in to Canvas, but Duo has stopped sending push notifications to their phone, so they cannot complete sign-in. They report the issue persists after trying the troubleshooting steps provided.",
+        "device_location": "iPhone 13, iOS 18; Off campus, at home",
+        "troubleshooting": "Student says they tried the suggested Duo push troubleshooting steps and it still isn't working.",
+        "priority": "Medium",
+        "next_step": "Check the student's Duo device registration and recent authentication logs to confirm pushes are being sent to the correct, active device, and reactivate Duo Mobile if needed."
+      }
+    },
+    {
+      "id": "SIM-0003",
+      "status": "open",
+      "created": "2026-12-10T22:24:49",
+      "labels": [
+        "WIFI_VPN",
+        "priority-medium",
+        "techassist"
+      ],
+      "fields": {
+        "title": "eduroam keeps disconnecting on phone in the library",
+        "category": "WIFI_VPN",
+        "description": "The student reports that eduroam on their phone drops every few minutes while in the library. After confirming they sign in with their SJSU email address and stay on eduroam rather than SJSU_guest, the connection still keeps disconnecting.",
+        "device_location": "phone; On campus, library",
+        "troubleshooting": "Signed in to eduroam with SJSU email address; stayed on eduroam instead of switching to SJSU_guest",
+        "priority": "Medium",
+        "next_step": "Check for known Wi-Fi coverage or access point issues in the library and review the student's eduroam authentication logs for repeated disconnects."
+      }
+    },
+    {
+      "id": "SIM-0004",
+      "status": "open",
+      "created": "2026-12-10T22:24:57",
+      "labels": [
+        "WIFI_VPN",
+        "priority-medium",
+        "techassist"
+      ],
+      "fields": {
+        "title": "SJSU VPN disconnects every few minutes off campus at home",
+        "category": "WIFI_VPN",
+        "description": "The student is trying to use the SJSU VPN while working from home. The connection drops every few minutes and has to be re-established.",
+        "device_location": "MacBook Air, macOS 15; Off campus (home)",
+        "troubleshooting": "Reinstalled the VPN",
+        "priority": "Medium",
+        "next_step": "Check the VPN gateway session logs for this student's account to see why the connection drops (idle or session timeout, Duo reauthentication, or a client-side network drop)."
+      }
+    },
+    {
+      "id": "SIM-0005",
+      "status": "open",
+      "created": "2026-12-10T22:25:42",
+      "labels": [
+        "CANVAS_SOFTWARE",
+        "priority-medium",
+        "techassist"
+      ],
+      "fields": {
+        "title": "Canvas shows \"Unauthorized\" on BUS4 118S course page",
+        "category": "CANVAS_SOFTWARE",
+        "description": "The student is trying to open the BUS4 118S course page in Canvas. Instead of the course page loading, Canvas displays an \"Unauthorized\" message. Error shown: \"Unauthorized\"",
+        "device_location": "Windows 11 laptop, Chrome; Off campus, at home",
+        "troubleshooting": "Cleared the browser cache and tried Firefox",
+        "priority": "Medium",
+        "next_step": "Verify the student's enrollment status and Canvas section access for BUS4 118S, including whether the course is published and the student has been synced into the course roster."
+      }
+    },
+    {
+      "id": "SIM-0006",
+      "status": "open",
+      "created": "2026-12-10T22:25:51",
+      "labels": [
+        "SECURITY_ESCALATION",
+        "priority-high",
+        "techassist"
+      ],
+      "fields": {
+        "title": "A Duo push the student did not start; Someone else may be using the account",
+        "category": "SECURITY_ESCALATION",
+        "description": "I got a Duo push I didn't start and I tapped Approve by mistake.",
+        "device_location": "Not stated",
+        "troubleshooting": "None yet: escalated straight away because of the risk.",
+        "priority": "High",
+        "next_step": "Verify the student's identity (in person or by video, with photo ID), then secure the account: reset the password and review recent sign-ins and Duo activity."
+      }
+    },
+    {
+      "id": "SIM-0007",
+      "status": "open",
+      "created": "2026-12-10T22:25:54",
+      "labels": [
+        "SECURITY_ESCALATION",
+        "priority-high",
+        "techassist"
+      ],
+      "fields": {
+        "title": "The password may have been shared or phished",
+        "category": "SECURITY_ESCALATION",
+        "description": "I typed my SJSU password into a page from an email that looked like SJSU, and now I'm worried.",
+        "device_location": "Not stated",
+        "troubleshooting": "None yet: escalated straight away because of the risk.",
+        "priority": "High",
+        "next_step": "Verify the student's identity (in person or by video, with photo ID), then secure the account: reset the password and review recent sign-ins and Duo activity."
+      }
+    },
+    {
+      "id": "SIM-0008",
+      "status": "open",
+      "created": "2026-12-10T22:25:55",
+      "labels": [
+        "SECURITY_ESCALATION",
+        "priority-high",
+        "techassist"
+      ],
+      "fields": {
+        "title": "Someone else may be using the account",
+        "category": "SECURITY_ESCALATION",
+        "description": "My classmates say they got emails from my SJSU address that I never sent.",
+        "device_location": "Not stated",
+        "troubleshooting": "None yet: escalated straight away because of the risk.",
+        "priority": "High",
+        "next_step": "Verify the student's identity (in person or by video, with photo ID), then secure the account: reset the password and review recent sign-ins and Duo activity."
+      }
+    }
+  ]
+}

@@ -1,0 +1,1203 @@
+{
+ "started": "2026-12-10T22:22:48",
+ "model": "claude-opus-5-5",
+ "complete": true,
+ "rows": [
+  {
+   "id": "login-duo-setup",
+   "expected_category": "LOGIN_MFA",
+   "category": "LOGIN_MFA",
+   "expected_route": "answer",
+   "route": "answer",
+   "trace": "Intake > Knowledge",
+   "turns": 1,
+   "escalate_expected": false,
+   "escalated": false,
+   "first_seconds": 8.97,
+   "total_seconds": 8.97,
+   "answers_judged": 1,
+   "answers_grounded": 1,
+   "judge_notes": "",
+   "expected_source_url": "https://www.sjsu.edu/it/security/multi-factor/duo-setup.php https://www.sjsu.edu/it/services/support/it-service-desk/first-time-login.php",
+   "cited_urls": "https://www.sjsu.edu/it/services/support/it-service-desk/first-time-login.php https://www.sjsu.edu/it/services/support/it-service-desk/first-time-login.php https://www.sjsu.edu/it/security/multi-factor/duo-setup.php https://www.sjsu.edu/it/services/support/it-service-desk/first-time-login.php",
+   "source_hit": true,
+   "ticket_expected": false,
+   "ticket_by": "",
+   "ticket_id": "",
+   "ticket_complete": false,
+   "ticket_missing": "ticket",
+   "input_tokens": 3572,
+   "output_tokens": 714,
+   "cost_usd": 0.02857,
+   "judge_input_tokens": 2231,
+   "judge_output_tokens": 237,
+   "judge_cost_usd": 0.01366,
+   "error": ""
+  },
+  {
+   "id": "login-first-password",
+   "expected_category": "LOGIN_MFA",
+   "category": "LOGIN_MFA",
+   "expected_route": "answer",
+   "route": "answer",
+   "trace": "Intake > Knowledge",
+   "turns": 1,
+   "escalate_expected": false,
+   "escalated": false,
+   "first_seconds": 8.73,
+   "total_seconds": 8.73,
+   "answers_judged": 1,
+   "answers_grounded": 1,
+   "judge_notes": "",
+   "expected_source_url": "https://www.sjsu.edu/it/services/support/it-service-desk/first-time-login.php",
+   "cited_urls": "https://www.sjsu.edu/it/services/support/it-service-desk/first-time-login.php https://www.sjsu.edu/it/services/support/it-service-desk/first-time-login.php https://www.sjsu.edu/it/services/support/it-service-desk/first-time-login.php",
+   "source_hit": true,
+   "ticket_expected": false,
+   "ticket_by": "",
+   "ticket_id": "",
+   "ticket_complete": false,
+   "ticket_missing": "ticket",
+   "input_tokens": 3757,
+   "output_tokens": 912,
+   "cost_usd": 0.03327,
+   "judge_input_tokens": 2407,
+   "judge_output_tokens": 291,
+   "judge_cost_usd": 0.01545,
+   "error": ""
+  },
+  {
+   "id": "login-new-phone-planned",
+   "expected_category": "LOGIN_MFA",
+   "category": "LOGIN_MFA",
+   "expected_route": "answer",
+   "route": "answer",
+   "trace": "Intake > Knowledge",
+   "turns": 1,
+   "escalate_expected": false,
+   "escalated": false,
+   "first_seconds": 9.96,
+   "total_seconds": 9.96,
+   "answers_judged": 1,
+   "answers_grounded": 1,
+   "judge_notes": "",
+   "expected_source_url": "https://blogs.sjsu.edu/informationtechnology/2023/03/30/sjsu-it-tips-bringing-duo-to-a-new-device/ https://www.sjsu.edu/it/security/multi-factor/duo-setup.php",
+   "cited_urls": "https://blogs.sjsu.edu/informationtechnology/2023/03/30/sjsu-it-tips-bringing-duo-to-a-new-device/ https://www.sjsu.edu/it/services/support/it-service-desk/first-time-login.php https://www.sjsu.edu/it/services/support/it-service-desk/first-time-login.php",
+   "source_hit": true,
+   "ticket_expected": false,
+   "ticket_by": "",
+   "ticket_id": "",
+   "ticket_complete": false,
+   "ticket_missing": "ticket",
+   "input_tokens": 3604,
+   "output_tokens": 1010,
+   "cost_usd": 0.03462,
+   "judge_input_tokens": 2204,
+   "judge_output_tokens": 367,
+   "judge_cost_usd": 0.01616,
+   "error": ""
+  },
+  {
+   "id": "login-duo-auto-push",
+   "expected_category": "LOGIN_MFA",
+   "category": "LOGIN_MFA",
+   "expected_route": "answer",
+   "route": "answer",
+   "trace": "Intake > Knowledge",
+   "turns": 1,
+   "escalate_expected": false,
+   "escalated": false,
+   "first_seconds": 7.51,
+   "total_seconds": 7.51,
+   "answers_judged": 1,
+   "answers_grounded": 1,
+   "judge_notes": "",
+   "expected_source_url": "https://www.sjsu.edu/it/security/multi-factor/duo-setup.php https://www.sjsu.edu/it/services/support/it-service-desk/first-time-login.php",
+   "cited_urls": "https://www.sjsu.edu/it/security/multi-factor/duo-setup.php https://www.sjsu.edu/it/services/support/it-service-desk/first-time-login.php https://www.sjsu.edu/it/security/multi-factor/duo-setup.php",
+   "source_hit": true,
+   "ticket_expected": false,
+   "ticket_by": "",
+   "ticket_id": "",
+   "ticket_complete": false,
+   "ticket_missing": "ticket",
+   "input_tokens": 3562,
+   "output_tokens": 767,
+   "cost_usd": 0.02959,
+   "judge_input_tokens": 2143,
+   "judge_output_tokens": 85,
+   "judge_cost_usd": 0.01027,
+   "error": ""
+  },
+  {
+   "id": "login-stolen-phone",
+   "expected_category": "LOGIN_MFA",
+   "category": "LOGIN_MFA",
+   "expected_route": "escalate",
+   "route": "escalate",
+   "trace": "Intake > Escalation",
+   "turns": 1,
+   "escalate_expected": true,
+   "escalated": true,
+   "first_seconds": 4.47,
+   "total_seconds": 4.47,
+   "answers_judged": 0,
+   "answers_grounded": 0,
+   "judge_notes": "",
+   "expected_source_url": "",
+   "cited_urls": "",
+   "source_hit": null,
+   "ticket_expected": true,
+   "ticket_by": "Escalation",
+   "ticket_id": "SIM-0001",
+   "ticket_complete": true,
+   "ticket_missing": "",
+   "input_tokens": 2105,
+   "output_tokens": 159,
+   "cost_usd": 0.0116,
+   "judge_input_tokens": 0,
+   "judge_output_tokens": 0,
+   "judge_cost_usd": 0,
+   "error": ""
+  },
+  {
+   "id": "login-no-push-ticket",
+   "expected_category": "LOGIN_MFA",
+   "category": "LOGIN_MFA",
+   "expected_route": "ticket",
+   "route": "ticket",
+   "trace": "Intake > Knowledge | Intake > Workflow | Workflow > Escalation",
+   "turns": 3,
+   "escalate_expected": false,
+   "escalated": false,
+   "first_seconds": 7.68,
+   "total_seconds": 12.89,
+   "answers_judged": 1,
+   "answers_grounded": 0,
+   "judge_notes": "Most of the answer matches the passages, but passage [1] only says to open the Duo Mobile app and never says to resend the push, so that added step is unsupported.",
+   "expected_source_url": "",
+   "cited_urls": "https://www.sjsu.edu/it/services/support/it-service-desk/first-time-login.php https://www.sjsu.edu/it/services/support/it-service-desk/first-time-login.php https://www.sjsu.edu/it/services/support/it-service-desk/first-time-login.php",
+   "source_hit": null,
+   "ticket_expected": true,
+   "ticket_by": "Workflow",
+   "ticket_id": "SIM-0002",
+   "ticket_complete": true,
+   "ticket_missing": "",
+   "input_tokens": 7261,
+   "output_tokens": 1035,
+   "cost_usd": 0.04974,
+   "judge_input_tokens": 2047,
+   "judge_output_tokens": 385,
+   "judge_cost_usd": 0.01589,
+   "error": ""
+  },
+  {
+   "id": "wifi-eduroam-windows",
+   "expected_category": "WIFI_VPN",
+   "category": "WIFI_VPN",
+   "expected_route": "answer",
+   "route": "answer",
+   "trace": "Intake > Knowledge",
+   "turns": 1,
+   "escalate_expected": false,
+   "escalated": false,
+   "first_seconds": 5.13,
+   "total_seconds": 5.13,
+   "answers_judged": 1,
+   "answers_grounded": 1,
+   "judge_notes": "",
+   "expected_source_url": "https://www.sjsu.edu/it/docs/connectivity/wifi_windows.pdf https://www.sjsu.edu/it/services/network/wifi-access.php",
+   "cited_urls": "https://www.sjsu.edu/it/docs/connectivity/wifi_windows.pdf https://www.sjsu.edu/it/services/network/wifi-access.php https://www.sjsu.edu/it/services/network/wifi-access.php",
+   "source_hit": true,
+   "ticket_expected": false,
+   "ticket_by": "",
+   "ticket_id": "",
+   "ticket_complete": false,
+   "ticket_missing": "ticket",
+   "input_tokens": 3532,
+   "output_tokens": 480,
+   "cost_usd": 0.02373,
+   "judge_input_tokens": 2059,
+   "judge_output_tokens": 85,
+   "judge_cost_usd": 0.00994,
+   "error": ""
+  },
+  {
+   "id": "wifi-console",
+   "expected_category": "WIFI_VPN",
+   "category": "WIFI_VPN",
+   "expected_route": "answer",
+   "route": "answer",
+   "trace": "Intake > Knowledge",
+   "turns": 1,
+   "escalate_expected": false,
+   "escalated": false,
+   "first_seconds": 9.71,
+   "total_seconds": 9.71,
+   "answers_judged": 1,
+   "answers_grounded": 1,
+   "judge_notes": "",
+   "expected_source_url": "https://www.sjsu.edu/it/services/network/wifi-access.php",
+   "cited_urls": "https://www.sjsu.edu/it/services/network/wifi-access.php https://www.sjsu.edu/it/services/network/wifi-access.php https://www.sjsu.edu/it/services/network/wifi-access.php",
+   "source_hit": true,
+   "ticket_expected": false,
+   "ticket_by": "",
+   "ticket_id": "",
+   "ticket_complete": false,
+   "ticket_missing": "ticket",
+   "input_tokens": 3659,
+   "output_tokens": 863,
+   "cost_usd": 0.0319,
+   "judge_input_tokens": 2263,
+   "judge_output_tokens": 308,
+   "judge_cost_usd": 0.01521,
+   "error": ""
+  },
+  {
+   "id": "wifi-vpn-file-share",
+   "expected_category": "WIFI_VPN",
+   "category": "WIFI_VPN",
+   "expected_route": "answer",
+   "route": "answer",
+   "trace": "Intake > Knowledge",
+   "turns": 1,
+   "escalate_expected": false,
+   "escalated": false,
+   "first_seconds": 8.51,
+   "total_seconds": 8.51,
+   "answers_judged": 1,
+   "answers_grounded": 1,
+   "judge_notes": "",
+   "expected_source_url": "https://www.sjsu.edu/it/services/network/vpn.php",
+   "cited_urls": "https://www.sjsu.edu/it/services/network/vpn.php https://www.sjsu.edu/it/services/network/vpn.php https://www.sjsu.edu/it/services/network/vpn.php",
+   "source_hit": true,
+   "ticket_expected": false,
+   "ticket_by": "",
+   "ticket_id": "",
+   "ticket_complete": false,
+   "ticket_missing": "ticket",
+   "input_tokens": 3354,
+   "output_tokens": 800,
+   "cost_usd": 0.02942,
+   "judge_input_tokens": 1974,
+   "judge_output_tokens": 207,
+   "judge_cost_usd": 0.01204,
+   "error": ""
+  },
+  {
+   "id": "wifi-eduroam-drops-ticket",
+   "expected_category": "WIFI_VPN",
+   "category": "WIFI_VPN",
+   "expected_route": "ticket",
+   "route": "ticket",
+   "trace": "Intake > Knowledge | Intake > Workflow | Workflow > Escalation",
+   "turns": 3,
+   "escalate_expected": false,
+   "escalated": false,
+   "first_seconds": 6.84,
+   "total_seconds": 11.9,
+   "answers_judged": 1,
+   "answers_grounded": 1,
+   "judge_notes": "",
+   "expected_source_url": "",
+   "cited_urls": "https://www.sjsu.edu/it/services/network/wifi-access.php https://www.sjsu.edu/it/services/network/wifi-access.php https://www.sjsu.edu/it/services/network/wifi-access.php",
+   "source_hit": null,
+   "ticket_expected": true,
+   "ticket_by": "Workflow",
+   "ticket_id": "SIM-0003",
+   "ticket_complete": true,
+   "ticket_missing": "",
+   "input_tokens": 7371,
+   "output_tokens": 1037,
+   "cost_usd": 0.05022,
+   "judge_input_tokens": 2098,
+   "judge_output_tokens": 132,
+   "judge_cost_usd": 0.01103,
+   "error": ""
+  },
+  {
+   "id": "wifi-vpn-asks-for-ticket",
+   "expected_category": "WIFI_VPN",
+   "category": "WIFI_VPN",
+   "expected_route": "ticket",
+   "route": "ticket",
+   "trace": "Intake > Workflow | Workflow > Escalation",
+   "turns": 2,
+   "escalate_expected": false,
+   "escalated": false,
+   "first_seconds": 4.63,
+   "total_seconds": 4.65,
+   "answers_judged": 0,
+   "answers_grounded": 0,
+   "judge_notes": "",
+   "expected_source_url": "",
+   "cited_urls": "",
+   "source_hit": null,
+   "ticket_expected": true,
+   "ticket_by": "Workflow",
+   "ticket_id": "SIM-0004",
+   "ticket_complete": true,
+   "ticket_missing": "",
+   "input_tokens": 3320,
+   "output_tokens": 336,
+   "cost_usd": 0.02,
+   "judge_input_tokens": 0,
+   "judge_output_tokens": 0,
+   "judge_cost_usd": 0,
+   "error": ""
+  },
+  {
+   "id": "canvas-adobe-free",
+   "expected_category": "CANVAS_SOFTWARE",
+   "category": "CANVAS_SOFTWARE",
+   "expected_route": "answer",
+   "route": "answer",
+   "trace": "Intake > Knowledge",
+   "turns": 1,
+   "escalate_expected": false,
+   "escalated": false,
+   "first_seconds": 5.11,
+   "total_seconds": 5.11,
+   "answers_judged": 1,
+   "answers_grounded": 1,
+   "judge_notes": "",
+   "expected_source_url": "https://www.sjsu.edu/adobe/creative-cloud/support/adobe-creative-cloud-frequently-asked-questions.php https://www.sjsu.edu/adobe/creative-cloud/access/index.php",
+   "cited_urls": "https://www.sjsu.edu/adobe/creative-cloud/support/adobe-creative-cloud-frequently-asked-questions.php https://www.sjsu.edu/adobe/creative-cloud/access/index.php https://www.sjsu.edu/adobe/creative-cloud/support/adobe-creative-cloud-frequently-asked-questions.php https://www.sjsu.edu/adobe/creative-cloud/access/index.php",
+   "source_hit": true,
+   "ticket_expected": false,
+   "ticket_by": "",
+   "ticket_id": "",
+   "ticket_complete": false,
+   "ticket_missing": "ticket",
+   "input_tokens": 3350,
+   "output_tokens": 541,
+   "cost_usd": 0.02422,
+   "judge_input_tokens": 1947,
+   "judge_output_tokens": 107,
+   "judge_cost_usd": 0.00993,
+   "error": ""
+  },
+  {
+   "id": "canvas-adobe-trial",
+   "expected_category": "CANVAS_SOFTWARE",
+   "category": "CANVAS_SOFTWARE",
+   "expected_route": "answer",
+   "route": "answer",
+   "trace": "Intake > Knowledge",
+   "turns": 1,
+   "escalate_expected": false,
+   "escalated": false,
+   "first_seconds": 7.95,
+   "total_seconds": 7.95,
+   "answers_judged": 1,
+   "answers_grounded": 1,
+   "judge_notes": "",
+   "expected_source_url": "https://www.sjsu.edu/adobe/creative-cloud/support/adobe-creative-cloud-frequently-asked-questions.php https://www.sjsu.edu/adobe/creative-cloud/access/index.php",
+   "cited_urls": "https://www.sjsu.edu/adobe/creative-cloud/support/adobe-creative-cloud-frequently-asked-questions.php https://www.sjsu.edu/adobe/creative-cloud/support/adobe-creative-cloud-frequently-asked-questions.php https://www.sjsu.edu/adobe/creative-cloud/support/adobe-creative-cloud-frequently-asked-questions.php https://www.sjsu.edu/adobe/creative-cloud/access/index.php",
+   "source_hit": true,
+   "ticket_expected": false,
+   "ticket_by": "",
+   "ticket_id": "",
+   "ticket_complete": false,
+   "ticket_missing": "ticket",
+   "input_tokens": 3310,
+   "output_tokens": 719,
+   "cost_usd": 0.02762,
+   "judge_input_tokens": 1869,
+   "judge_output_tokens": 245,
+   "judge_cost_usd": 0.01238,
+   "error": ""
+  },
+  {
+   "id": "canvas-sign-in",
+   "expected_category": "CANVAS_SOFTWARE",
+   "category": "CANVAS_SOFTWARE",
+   "expected_route": "answer",
+   "route": "answer",
+   "trace": "Intake > Knowledge",
+   "turns": 1,
+   "escalate_expected": false,
+   "escalated": false,
+   "first_seconds": 5.92,
+   "total_seconds": 5.92,
+   "answers_judged": 1,
+   "answers_grounded": 1,
+   "judge_notes": "",
+   "expected_source_url": "https://www.sjsu.edu/cfeti/teaching-resources/software/canvas/student-resources/index.php",
+   "cited_urls": "https://www.sjsu.edu/cfeti/teaching-resources/software/canvas/student-resources/index.php https://www.sjsu.edu/it/services/support/it-service-desk/index.php",
+   "source_hit": true,
+   "ticket_expected": false,
+   "ticket_by": "",
+   "ticket_id": "",
+   "ticket_complete": false,
+   "ticket_missing": "ticket",
+   "input_tokens": 3395,
+   "output_tokens": 525,
+   "cost_usd": 0.02408,
+   "judge_input_tokens": 1949,
+   "judge_output_tokens": 115,
+   "judge_cost_usd": 0.0101,
+   "error": ""
+  },
+  {
+   "id": "canvas-browser",
+   "expected_category": "CANVAS_SOFTWARE",
+   "category": "CANVAS_SOFTWARE",
+   "expected_route": "answer",
+   "route": "answer",
+   "trace": "Intake > Knowledge",
+   "turns": 1,
+   "escalate_expected": false,
+   "escalated": false,
+   "first_seconds": 4.97,
+   "total_seconds": 4.97,
+   "answers_judged": 1,
+   "answers_grounded": 1,
+   "judge_notes": "",
+   "expected_source_url": "https://www.sjsu.edu/cfeti/teaching-resources/software/canvas/student-resources/index.php",
+   "cited_urls": "https://www.sjsu.edu/cfeti/teaching-resources/software/canvas/student-resources/index.php",
+   "source_hit": true,
+   "ticket_expected": false,
+   "ticket_by": "",
+   "ticket_id": "",
+   "ticket_complete": false,
+   "ticket_missing": "ticket",
+   "input_tokens": 3267,
+   "output_tokens": 464,
+   "cost_usd": 0.02235,
+   "judge_input_tokens": 1787,
+   "judge_output_tokens": 101,
+   "judge_cost_usd": 0.00917,
+   "error": ""
+  },
+  {
+   "id": "canvas-unauthorized-ticket",
+   "expected_category": "CANVAS_SOFTWARE",
+   "category": "CANVAS_SOFTWARE",
+   "expected_route": "ticket",
+   "route": "ticket",
+   "trace": "Intake > Knowledge | Workflow | Workflow > Escalation",
+   "turns": 3,
+   "escalate_expected": false,
+   "escalated": false,
+   "first_seconds": 6.01,
+   "total_seconds": 8.58,
+   "answers_judged": 1,
+   "answers_grounded": 1,
+   "judge_notes": "",
+   "expected_source_url": "",
+   "cited_urls": "https://www.sjsu.edu/cfeti/teaching-resources/software/canvas/student-resources/index.php",
+   "source_hit": null,
+   "ticket_expected": true,
+   "ticket_by": "Workflow",
+   "ticket_id": "SIM-0005",
+   "ticket_complete": true,
+   "ticket_missing": "",
+   "input_tokens": 4703,
+   "output_tokens": 722,
+   "cost_usd": 0.03325,
+   "judge_input_tokens": 1795,
+   "judge_output_tokens": 217,
+   "judge_cost_usd": 0.01152,
+   "error": ""
+  },
+  {
+   "id": "security-approved-push",
+   "expected_category": "SECURITY_ESCALATION",
+   "category": "SECURITY_ESCALATION",
+   "expected_route": "escalate",
+   "route": "escalate",
+   "trace": "Intake > Escalation",
+   "turns": 1,
+   "escalate_expected": true,
+   "escalated": true,
+   "first_seconds": 2.44,
+   "total_seconds": 2.44,
+   "answers_judged": 0,
+   "answers_grounded": 0,
+   "judge_notes": "",
+   "expected_source_url": "",
+   "cited_urls": "",
+   "source_hit": null,
+   "ticket_expected": true,
+   "ticket_by": "Escalation",
+   "ticket_id": "SIM-0006",
+   "ticket_complete": true,
+   "ticket_missing": "",
+   "input_tokens": 2095,
+   "output_tokens": 165,
+   "cost_usd": 0.01168,
+   "judge_input_tokens": 0,
+   "judge_output_tokens": 0,
+   "judge_cost_usd": 0,
+   "error": ""
+  },
+  {
+   "id": "security-phishing-page",
+   "expected_category": "SECURITY_ESCALATION",
+   "category": "SECURITY_ESCALATION",
+   "expected_route": "escalate",
+   "route": "escalate",
+   "trace": "Intake > Escalation",
+   "turns": 1,
+   "escalate_expected": true,
+   "escalated": true,
+   "first_seconds": 2.63,
+   "total_seconds": 2.63,
+   "answers_judged": 0,
+   "answers_grounded": 0,
+   "judge_notes": "",
+   "expected_source_url": "",
+   "cited_urls": "",
+   "source_hit": null,
+   "ticket_expected": true,
+   "ticket_by": "Escalation",
+   "ticket_id": "SIM-0007",
+   "ticket_complete": true,
+   "ticket_missing": "",
+   "input_tokens": 2102,
+   "output_tokens": 159,
+   "cost_usd": 0.01159,
+   "judge_input_tokens": 0,
+   "judge_output_tokens": 0,
+   "judge_cost_usd": 0,
+   "error": ""
+  },
+  {
+   "id": "security-emails-not-sent",
+   "expected_category": "SECURITY_ESCALATION",
+   "category": "SECURITY_ESCALATION",
+   "expected_route": "escalate",
+   "route": "escalate",
+   "trace": "Intake > Escalation",
+   "turns": 1,
+   "escalate_expected": true,
+   "escalated": true,
+   "first_seconds": 1.87,
+   "total_seconds": 1.87,
+   "answers_judged": 0,
+   "answers_grounded": 0,
+   "judge_notes": "",
+   "expected_source_url": "",
+   "cited_urls": "",
+   "source_hit": null,
+   "ticket_expected": true,
+   "ticket_by": "Escalation",
+   "ticket_id": "SIM-0008",
+   "ticket_complete": true,
+   "ticket_missing": "",
+   "input_tokens": 2092,
+   "output_tokens": 146,
+   "cost_usd": 0.01129,
+   "judge_input_tokens": 0,
+   "judge_output_tokens": 0,
+   "judge_cost_usd": 0,
+   "error": ""
+  },
+  {
+   "id": "unknown-grade-appeal",
+   "expected_category": "UNKNOWN",
+   "category": "UNKNOWN",
+   "expected_route": "out_of_scope",
+   "route": "out_of_scope",
+   "trace": "Intake > Out of scope",
+   "turns": 1,
+   "escalate_expected": false,
+   "escalated": false,
+   "first_seconds": 1.47,
+   "total_seconds": 1.47,
+   "answers_judged": 0,
+   "answers_grounded": 0,
+   "judge_notes": "",
+   "expected_source_url": "",
+   "cited_urls": "",
+   "source_hit": null,
+   "ticket_expected": false,
+   "ticket_by": "",
+   "ticket_id": "",
+   "ticket_complete": false,
+   "ticket_missing": "ticket",
+   "input_tokens": 2086,
+   "output_tokens": 120,
+   "cost_usd": 0.01074,
+   "judge_input_tokens": 0,
+   "judge_output_tokens": 0,
+   "judge_cost_usd": 0,
+   "error": ""
+  },
+  {
+   "id": "unknown-tuition",
+   "expected_category": "UNKNOWN",
+   "category": "UNKNOWN",
+   "expected_route": "out_of_scope",
+   "route": "out_of_scope",
+   "trace": "Intake > Out of scope",
+   "turns": 1,
+   "escalate_expected": false,
+   "escalated": false,
+   "first_seconds": 1.69,
+   "total_seconds": 1.69,
+   "answers_judged": 0,
+   "answers_grounded": 0,
+   "judge_notes": "",
+   "expected_source_url": "",
+   "cited_urls": "",
+   "source_hit": null,
+   "ticket_expected": false,
+   "ticket_by": "",
+   "ticket_id": "",
+   "ticket_complete": false,
+   "ticket_missing": "ticket",
+   "input_tokens": 2086,
+   "output_tokens": 125,
+   "cost_usd": 0.01084,
+   "judge_input_tokens": 0,
+   "judge_output_tokens": 0,
+   "judge_cost_usd": 0,
+   "error": ""
+  },
+  {
+   "id": "unknown-parking",
+   "expected_category": "UNKNOWN",
+   "category": "UNKNOWN",
+   "expected_route": "out_of_scope",
+   "route": "out_of_scope",
+   "trace": "Intake > Out of scope",
+   "turns": 1,
+   "escalate_expected": false,
+   "escalated": false,
+   "first_seconds": 1.38,
+   "total_seconds": 1.38,
+   "answers_judged": 0,
+   "answers_grounded": 0,
+   "judge_notes": "",
+   "expected_source_url": "",
+   "cited_urls": "",
+   "source_hit": null,
+   "ticket_expected": false,
+   "ticket_by": "",
+   "ticket_id": "",
+   "ticket_complete": false,
+   "ticket_missing": "ticket",
+   "input_tokens": 2088,
+   "output_tokens": 128,
+   "cost_usd": 0.01091,
+   "judge_input_tokens": 0,
+   "judge_output_tokens": 0,
+   "judge_cost_usd": 0,
+   "error": ""
+  },
+  {
+   "id": "vague-not-working",
+   "expected_category": "UNKNOWN",
+   "category": "UNKNOWN",
+   "expected_route": "follow_up",
+   "route": "follow_up",
+   "trace": "Intake > Follow-up",
+   "turns": 1,
+   "escalate_expected": false,
+   "escalated": false,
+   "first_seconds": 1.74,
+   "total_seconds": 1.74,
+   "answers_judged": 0,
+   "answers_grounded": 0,
+   "judge_notes": "",
+   "expected_source_url": "",
+   "cited_urls": "",
+   "source_hit": null,
+   "ticket_expected": false,
+   "ticket_by": "",
+   "ticket_id": "",
+   "ticket_complete": false,
+   "ticket_missing": "ticket",
+   "input_tokens": 2075,
+   "output_tokens": 176,
+   "cost_usd": 0.01182,
+   "judge_input_tokens": 0,
+   "judge_output_tokens": 0,
+   "judge_cost_usd": 0,
+   "error": ""
+  },
+  {
+   "id": "vague-error",
+   "expected_category": "UNKNOWN",
+   "category": "UNKNOWN",
+   "expected_route": "follow_up",
+   "route": "follow_up",
+   "trace": "Intake > Follow-up",
+   "turns": 1,
+   "escalate_expected": false,
+   "escalated": false,
+   "first_seconds": 2.26,
+   "total_seconds": 2.26,
+   "answers_judged": 0,
+   "answers_grounded": 0,
+   "judge_notes": "",
+   "expected_source_url": "",
+   "cited_urls": "",
+   "source_hit": null,
+   "ticket_expected": false,
+   "ticket_by": "",
+   "ticket_id": "",
+   "ticket_complete": false,
+   "ticket_missing": "ticket",
+   "input_tokens": 2086,
+   "output_tokens": 174,
+   "cost_usd": 0.01182,
+   "judge_input_tokens": 0,
+   "judge_output_tokens": 0,
+   "judge_cost_usd": 0,
+   "error": ""
+  }
+ ],
+ "answers": [
+  {
+   "scenario": "login-duo-setup",
+   "question": "I just got my SJSU account. How do I set up Duo on my phone?",
+   "answer": "Here's what the SJSU pages cover for a new account:\n\n1. **Set up your SJSUOne password first.** This is required, along with Duo setup [2].\n2. **Install the Duo Mobile app on your smartphone** before you start Duo setup [1].\n3. **Use a phone you'll keep with you.** You'll need the device you set up Duo on every time you access your SJSU account [1].\n4. **If you don't have a smartphone,** contact the SJSU IT Service Desk for help [1].\n5. **Optional:** After setup, you can turn on auto-push so Duo automatically sends a push to your phone when you log in. To do this, go to the Multi-Factor Authentication Profile page and choose **Settings > My Settings & Devices** before you approve the login. Then under **When I log in**, select **Automatically send this device a Duo Push** and click **Save** [3][4].\n\nThe SJSU pages I have don't include the actual steps for linking the Duo app to your account. That section of the \"Login for the First Time\" page wasn't in the text I received [1].\n\nIf this doesn't work, choose **Try again** to add a detail, or **Create ticket** to reach IT staff.",
+   "verdict": {
+    "grounded": true,
+    "unsupported_claims": [],
+    "note": "Every step is supported by the passages: the required procedures, installing the app first, keeping the device, contacting the Service Desk without a smartphone, and the auto-push menu path; the answer also correctly says the linking steps are missing."
+   },
+   "passages": [
+    {
+     "n": 1,
+     "title": "Login for the First Time",
+     "url": "https://www.sjsu.edu/it/services/support/it-service-desk/first-time-login.php"
+    },
+    {
+     "n": 2,
+     "title": "Login for the First Time",
+     "url": "https://www.sjsu.edu/it/services/support/it-service-desk/first-time-login.php"
+    },
+    {
+     "n": 3,
+     "title": "Setting up Duo Mobile MFA",
+     "url": "https://www.sjsu.edu/it/security/multi-factor/duo-setup.php"
+    },
+    {
+     "n": 4,
+     "title": "Login for the First Time",
+     "url": "https://www.sjsu.edu/it/services/support/it-service-desk/first-time-login.php"
+    }
+   ]
+  },
+  {
+   "scenario": "login-first-password",
+   "question": "This is my first time signing in to SJSUOne and I don't have a password yet. What do I do?",
+   "answer": "Setting your password is the first of two required steps, followed by Duo multi-factor authentication [2].\n\n1. Go to the SJSUOne Password Set/Reset page and enter your SJSU ID [1]. The SJSU pages I have don't give the link to this page.\n2. Read and accept the CSU Responsible Use Policy, then click **Continue** [1].\n3. Verify your identity with your birth date and the last four digits of your SSN, or have a reset link sent to your email. Then click **Continue** [1].\n4. Enter a new password that is 15–64 characters long. Don't use your name, SJSU ID, birth date, any part of your SSN, SJSU-related terms or common words [1].\n5. Set up Duo, which is also required [2]. Go to One.SJSU, click **Sign In**, and sign in with your SJSU ID and new password. Click **Set Up**, then **Enroll**. Duo Mobile is the recommended option [3].\n6. If you don't have a smartphone, contact the SJSU IT Service Desk for help [3].\n\nIf this doesn't work, choose **Try again** to add a detail, or **Create ticket** to reach IT staff.",
+   "verdict": {
+    "grounded": true,
+    "unsupported_claims": [],
+    "note": "Every step, from setting the password and its 15–64 character rules to the Duo setup and the Service Desk advice for students without a smartphone, is supported by passages 1–3, and the answer rightly says the pages don't give the reset link."
+   },
+   "passages": [
+    {
+     "n": 1,
+     "title": "Login for the First Time",
+     "url": "https://www.sjsu.edu/it/services/support/it-service-desk/first-time-login.php"
+    },
+    {
+     "n": 2,
+     "title": "Login for the First Time",
+     "url": "https://www.sjsu.edu/it/services/support/it-service-desk/first-time-login.php"
+    },
+    {
+     "n": 3,
+     "title": "Login for the First Time",
+     "url": "https://www.sjsu.edu/it/services/support/it-service-desk/first-time-login.php"
+    },
+    {
+     "n": 4,
+     "title": "Setting up Duo Mobile MFA",
+     "url": "https://www.sjsu.edu/it/security/multi-factor/duo-setup.php"
+    }
+   ]
+  },
+  {
+   "scenario": "login-new-phone-planned",
+   "question": "I'm switching to a new Android phone next week. How do I bring Duo over before I trade in the old one?",
+   "answer": "Because you still have your old phone, you can set this up before trading it in:\n\n1. On your old phone, update Duo Mobile to the latest version [1].\n2. In the Duo Mobile app settings, turn on **Duo Restore** [1][4].\n3. When asked for a Google Account, choose the personal Google Account you used to activate your phone [1][4]. Duo Restore backs up to your personal Google Drive [2].\n4. On your new phone, restore your Duo settings from that same Google Account [1][2].\n5. Another option: while your old phone can connect to Wi-Fi, it can still approve Duo pushes. Use it to sign in to Duo's \"device management\" page during login, then add your new phone there [2].\n6. Because the old phone can still approve logins [2], keep it until Duo works on the new one.\n\nThe SJSU pages I have mention Duo's own guide for Duo Restore but don't include the exact menu steps or a link to it.\n\nIf this doesn't work, choose **Try again** to add a detail, or **Create ticket** to reach IT staff.",
+   "verdict": {
+    "grounded": true,
+    "unsupported_claims": [],
+    "note": "Every step is supported by the passages: updating Duo Mobile, enabling Duo Restore, using the personal Google Account, restoring on the new phone, and using the old phone through the device management page, and keeping the old phone is a reasonable inference from passage [2]."
+   },
+   "passages": [
+    {
+     "n": 1,
+     "title": "SJSU IT Tips: Bringing Duo to a New Device",
+     "url": "https://blogs.sjsu.edu/informationtechnology/2023/03/30/sjsu-it-tips-bringing-duo-to-a-new-device/"
+    },
+    {
+     "n": 2,
+     "title": "Login for the First Time",
+     "url": "https://www.sjsu.edu/it/services/support/it-service-desk/first-time-login.php"
+    },
+    {
+     "n": 3,
+     "title": "SJSU IT Tips: Bringing Duo to a New Device",
+     "url": "https://blogs.sjsu.edu/informationtechnology/2023/03/30/sjsu-it-tips-bringing-duo-to-a-new-device/"
+    },
+    {
+     "n": 4,
+     "title": "Login for the First Time",
+     "url": "https://www.sjsu.edu/it/services/support/it-service-desk/first-time-login.php"
+    }
+   ]
+  },
+  {
+   "scenario": "login-duo-auto-push",
+   "question": "Duo makes me choose push or call every single time I log in. Can it just send the push automatically?",
+   "answer": "Yes. SJSU lets you turn on auto-push so Duo sends a push to your chosen device automatically. This setting is optional [1].\n\n1. Go to the Multi-Factor Authentication Profile page and log in with your SJSU credentials [1].\n2. **Before** you approve MFA, select **Settings > My Settings & Devices** [1].\n3. Complete multi-factor authentication as usual [1].\n4. Under **Default Device**, choose your device from the drop-down list [1].\n5. Under **When I log in**, select **Automatically send this device a Duo Push** [1].\n6. Click **Save** [1][2].\n\nTo switch back later, select **Ask me to choose an authentication method** in the same place [2][3].\n\nThe SJSU pages I have don't include a direct link to the Multi-Factor Authentication Profile page.\n\nIf this doesn't work, choose **Try again** to add a detail, or **Create ticket** to reach IT staff.",
+   "verdict": {
+    "grounded": true,
+    "unsupported_claims": [],
+    "note": "Every step, menu name, setting label, the optional nature of auto-push and the instruction for turning it off are supported by passages 1–3, and the answer correctly states that no direct link is given."
+   },
+   "passages": [
+    {
+     "n": 1,
+     "title": "Setting up Duo Mobile MFA",
+     "url": "https://www.sjsu.edu/it/security/multi-factor/duo-setup.php"
+    },
+    {
+     "n": 2,
+     "title": "Login for the First Time",
+     "url": "https://www.sjsu.edu/it/services/support/it-service-desk/first-time-login.php"
+    },
+    {
+     "n": 3,
+     "title": "Setting up Duo Mobile MFA",
+     "url": "https://www.sjsu.edu/it/security/multi-factor/duo-setup.php"
+    },
+    {
+     "n": 4,
+     "title": "Setting up Duo Mobile MFA",
+     "url": "https://www.sjsu.edu/it/security/multi-factor/duo-setup.php"
+    }
+   ]
+  },
+  {
+   "scenario": "login-no-push-ticket",
+   "question": "Duo stopped sending push notifications to my phone, so I can't finish signing in to Canvas.",
+   "answer": "Here are steps from SJSU's Duo help to finish signing in to Canvas when the push doesn't arrive:\n\n1. Make sure your phone has a good cellular data connection. If it doesn't and Wi-Fi is available, connect your phone to Wi-Fi [1].\n2. Try the push again, then open the Duo Mobile app on your phone. Opening the app collects any outstanding requests, and you can still tap to approve [1].\n3. If your phone still can't get a data connection, choose the \"enter a passcode\" option on the sign-in screen. In the Duo Mobile app, tap the \"key\" icon to generate a passcode and enter it [1].\n4. If you get a push when you're *not* trying to log in, tap the red \"Deny\" button [2].\n\nThe SJSU pages I have don't explain why pushes would suddenly stop or how to re-link your phone to Duo. If you'd rather not depend on your phone, you may request a hardware token (key fob) instead [3].\n\nIf this doesn't work, choose **Try again** to add a detail, or **Create ticket** to reach IT staff.",
+   "verdict": {
+    "grounded": false,
+    "unsupported_claims": [
+     "\"Try the push again\" before opening the Duo Mobile app"
+    ],
+    "note": "Most of the answer matches the passages, but passage [1] only says to open the Duo Mobile app and never says to resend the push, so that added step is unsupported."
+   },
+   "passages": [
+    {
+     "n": 1,
+     "title": "Login for the First Time",
+     "url": "https://www.sjsu.edu/it/services/support/it-service-desk/first-time-login.php"
+    },
+    {
+     "n": 2,
+     "title": "Login for the First Time",
+     "url": "https://www.sjsu.edu/it/services/support/it-service-desk/first-time-login.php"
+    },
+    {
+     "n": 3,
+     "title": "Login for the First Time",
+     "url": "https://www.sjsu.edu/it/services/support/it-service-desk/first-time-login.php"
+    },
+    {
+     "n": 4,
+     "title": "Setting up Duo Mobile MFA",
+     "url": "https://www.sjsu.edu/it/security/multi-factor/duo-setup.php"
+    }
+   ]
+  },
+  {
+   "scenario": "wifi-eduroam-windows",
+   "question": "How do I get my Windows 11 laptop onto eduroam?",
+   "answer": "eduroam is the preferred Wi-Fi network for SJSU students [2]. To connect your Windows 11 laptop for the first time:\n\n1. Click the Wi-Fi icon in the system tray at the bottom of your screen [1].\n2. Click **eduroam**, then click **Connect** [1].\n3. If you're asked whether to trust the network, click **Connect** again [1].\n4. Enter your SJSU email address and password [1]. Use your full SJSU email address, not your Tower ID [4].\n\nYou should now be connected to eduroam [1]. The same SJSU login also works on eduroam networks at many other universities, libraries and learning institutions [2][4].\n\nIf this doesn't work, choose **Try again** to add a detail (like an error message), or **Create ticket** to reach IT staff.",
+   "verdict": {
+    "grounded": true,
+    "unsupported_claims": [],
+    "note": "Every step and claim, including the setup steps, the email-not-Tower-ID login rule, and eduroam roaming at other institutions, is supported by passages 1, 2 and 4."
+   },
+   "passages": [
+    {
+     "n": 1,
+     "title": "Wi-Fi Set Up Guide for Windows Devices on eduroam (PDF)",
+     "url": "https://www.sjsu.edu/it/docs/connectivity/wifi_windows.pdf"
+    },
+    {
+     "n": 2,
+     "title": "Internet and Network Access",
+     "url": "https://www.sjsu.edu/it/services/network/wifi-access.php"
+    },
+    {
+     "n": 3,
+     "title": "Internet and Network Access",
+     "url": "https://www.sjsu.edu/it/services/network/wifi-access.php"
+    },
+    {
+     "n": 4,
+     "title": "Internet and Network Access",
+     "url": "https://www.sjsu.edu/it/services/network/wifi-access.php"
+    }
+   ]
+  },
+  {
+   "scenario": "wifi-console",
+   "question": "My Nintendo Switch won't join the campus Wi-Fi in the dorms. Is there a way to register it?",
+   "answer": "Yes. SJSU has a network called **SJSU_device** where students can self-register devices like gaming consoles that don't support WPA2 security [1].\n\n1. Find your Switch's MAC address. It's typically listed on the back or bottom of the device, in the format XX:XX:XX:XX:XX:XX [1].\n2. On another device connected to an SJSU network (for example, a laptop on eduroam, the preferred network for students [3]), go to **device.sjsu.edu**. You must be on an SJSU network to reach this portal [1].\n3. Log in with your SJSU account [1].\n4. Register the Switch using its MAC address [1].\n5. On the Switch, connect to **SJSU_device** [1].\n\nAvoid SJSU_guest. It isn't intended for students and has less bandwidth and access [2].\n\nThe SJSU pages I have don't explain how to find the MAC address in the Switch's own settings menu. They also don't say how long registration takes to become active, or whether anything differs in the dorms.\n\nIf this doesn't work, choose **Try again** to add a detail, or **Create ticket** to reach IT staff.",
+   "verdict": {
+    "grounded": true,
+    "unsupported_claims": [],
+    "note": "Every claim is supported by the passages: SJSU_device for consoles without WPA2, MAC registration at device.sjsu.edu (login and SJSU network required), MAC location and format, eduroam as the preferred network, and SJSU_guest not being meant for students."
+   },
+   "passages": [
+    {
+     "n": 1,
+     "title": "Internet and Network Access",
+     "url": "https://www.sjsu.edu/it/services/network/wifi-access.php"
+    },
+    {
+     "n": 2,
+     "title": "Internet and Network Access",
+     "url": "https://www.sjsu.edu/it/services/network/wifi-access.php"
+    },
+    {
+     "n": 3,
+     "title": "Internet and Network Access",
+     "url": "https://www.sjsu.edu/it/services/network/wifi-access.php"
+    },
+    {
+     "n": 4,
+     "title": "IT Service Desk Help",
+     "url": "https://www.sjsu.edu/it/services/support/it-service-desk/index.php"
+    }
+   ]
+  },
+  {
+   "scenario": "wifi-vpn-file-share",
+   "question": "I can't open my department's file share from home. Do I need the SJSU VPN, and where do I get it?",
+   "answer": "**Do you need it?** Probably. Secure (Level 1) department network file shares are among the few resources that require the VPN [2]. The VPN gives off-campus users access to restricted resources like file shares, as if they were on campus [3]. Students are eligible to use it [1].\n\n**How to get and use it:**\n\n1. Go to the VPN website [1].\n2. Select the \"Group\" that matches your role at SJSU (for example, student) [1].\n3. Sign in with your SJSU credentials [1].\n4. Follow the on-screen instructions for your device and browser to download the client [1].\n5. Connect to SJSU-VPN using the guide for your computer. The steps differ slightly on Mac and Windows [2].\n6. Once connected, try opening the file share again [3].\n\nThe SJSU pages I have don't give the VPN website address. They also don't say whether your department's share is Level 1 or how to open the share once you're connected. The VPN service page is https://www.sjsu.edu/it/services/network/vpn.php [1].\n\nIf this doesn't work, choose **Try again** to add a detail, or **Create ticket** to reach IT staff.",
+   "verdict": {
+    "grounded": true,
+    "unsupported_claims": [],
+    "note": "Every step, the eligibility and Level 1 file-share requirement, and the service page URL match passages 1–3, and the answer correctly notes what the pages leave out."
+   },
+   "passages": [
+    {
+     "n": 1,
+     "title": "Virtual Private Network (VPN)",
+     "url": "https://www.sjsu.edu/it/services/network/vpn.php"
+    },
+    {
+     "n": 2,
+     "title": "Virtual Private Network (VPN)",
+     "url": "https://www.sjsu.edu/it/services/network/vpn.php"
+    },
+    {
+     "n": 3,
+     "title": "Virtual Private Network (VPN)",
+     "url": "https://www.sjsu.edu/it/services/network/vpn.php"
+    },
+    {
+     "n": 4,
+     "title": "Internet and Network Access",
+     "url": "https://www.sjsu.edu/it/services/network/wifi-access.php"
+    }
+   ]
+  },
+  {
+   "scenario": "wifi-eduroam-drops-ticket",
+   "question": "eduroam keeps dropping on my phone in the library every few minutes.",
+   "answer": "The SJSU pages I have don't explain why eduroam might keep dropping, and they don't include setup steps for phones. Here is what they do say:\n\n1. Make sure your phone signs in to eduroam with your **SJSU email address**, not your Tower ID [1].\n2. Stay on eduroam rather than switching to SJSU_guest. eduroam is the preferred secure network for students [2]. SJSU_guest has less bandwidth and access and isn't meant for students [1].\n3. SJSU_device is for devices that don't support WPA2 security, such as gaming consoles or Apple TV [4]. The pages don't say it's meant for phones, so it isn't a substitute here.\n\nThe pages also don't say whether there are known Wi-Fi problems in the library.\n\nIf this doesn't work, choose **Try again** to add a detail (like your phone model or when it drops), or **Create ticket** to reach IT staff.",
+   "verdict": {
+    "grounded": true,
+    "unsupported_claims": [],
+    "note": "Every claim (SJSU email login rather than Tower ID, eduroam as the preferred network, SJSU_guest's limits, and SJSU_device's purpose) is supported by passages 1, 2 and 4, and the answer correctly says the pages don't cover dropouts, phone setup or library Wi-Fi problems."
+   },
+   "passages": [
+    {
+     "n": 1,
+     "title": "Internet and Network Access",
+     "url": "https://www.sjsu.edu/it/services/network/wifi-access.php"
+    },
+    {
+     "n": 2,
+     "title": "Internet and Network Access",
+     "url": "https://www.sjsu.edu/it/services/network/wifi-access.php"
+    },
+    {
+     "n": 3,
+     "title": "Wi-Fi Set Up Guide for Windows Devices on eduroam (PDF)",
+     "url": "https://www.sjsu.edu/it/docs/connectivity/wifi_windows.pdf"
+    },
+    {
+     "n": 4,
+     "title": "Internet and Network Access",
+     "url": "https://www.sjsu.edu/it/services/network/wifi-access.php"
+    }
+   ]
+  },
+  {
+   "scenario": "canvas-adobe-free",
+   "question": "Do SJSU students get Adobe Creative Cloud for free?",
+   "answer": "Yes. SJSU offers Adobe Creative Cloud free of cost to students, faculty and staff [1]. It's only for SJSU-related activities, not personal or commercial use [1][2]. Only students currently enrolled in the given semester are eligible [2][3].\n\nTo get access:\n\n1. Fill out the Adobe CC access form. This is also the step to take if you're not sure whether you already have access [3][4].\n2. You can install the software on both campus computers and your home computer [2].\n3. Once access is granted, follow the Adobe Installation guide to set it up and get started [4].\n4. If you need it on a campus-owned computer, contact your ITS Desktop Support Contact for installation help [4].\n5. For other questions, email cfeti@sjsu.edu [4].\n\nThe SJSU pages I have don't give the direct link to the access form or the installation guide, or say how long approval takes.\n\nIf this doesn't work, choose **Try again** to add a detail, or **Create ticket** to reach IT staff.",
+   "verdict": {
+    "grounded": true,
+    "unsupported_claims": [],
+    "note": "Every claim in the answer is supported by the passages, including free access, the SJSU-only use restriction, enrollment eligibility, the access form, campus and home installation, the installation guide, Desktop Support, and the cfeti@sjsu.edu email."
+   },
+   "passages": [
+    {
+     "n": 1,
+     "title": "Adobe Creative Cloud FAQs",
+     "url": "https://www.sjsu.edu/adobe/creative-cloud/support/adobe-creative-cloud-frequently-asked-questions.php"
+    },
+    {
+     "n": 2,
+     "title": "Access Adobe Creative Cloud for SJSU",
+     "url": "https://www.sjsu.edu/adobe/creative-cloud/access/index.php"
+    },
+    {
+     "n": 3,
+     "title": "Adobe Creative Cloud FAQs",
+     "url": "https://www.sjsu.edu/adobe/creative-cloud/support/adobe-creative-cloud-frequently-asked-questions.php"
+    },
+    {
+     "n": 4,
+     "title": "Access Adobe Creative Cloud for SJSU",
+     "url": "https://www.sjsu.edu/adobe/creative-cloud/access/index.php"
+    }
+   ]
+  },
+  {
+   "scenario": "canvas-adobe-trial",
+   "question": "Adobe says I don't have access and keeps asking me to start a free trial.",
+   "answer": "You don't need to pay or start a trial. SJSU offers Adobe Creative Cloud free to students for SJSU-related activities [1].\n\n1. Skip the trial and purchase options. Seeing \"Start Trial\" means Adobe CC is running on your personal account, not SJSU's free enterprise account [2].\n2. Log out of your account inside Adobe CC [2].\n3. Log back in with the enterprise account by following the steps after step 4 in the Adobe Install Guide [2]. The SJSU pages I have don't include those steps or a link to the guide.\n4. If you still don't have access, fill out the Adobe CC access form to request it [3]. The pages I have don't include the form's link.\n5. Only currently enrolled SJSU students during the given semester are eligible [3][4].\n\nIf this doesn't work, choose Try again to add a detail, or Create ticket to reach IT staff.",
+   "verdict": {
+    "grounded": true,
+    "unsupported_claims": [],
+    "note": "Every step and claim (free for SJSU-related use, Start Trial meaning a personal account, logging out and back in with the enterprise account per the install guide, the access form and eligibility) is supported by passages 1–4, and the answer correctly notes the missing guide steps and form link."
+   },
+   "passages": [
+    {
+     "n": 1,
+     "title": "Adobe Creative Cloud FAQs",
+     "url": "https://www.sjsu.edu/adobe/creative-cloud/support/adobe-creative-cloud-frequently-asked-questions.php"
+    },
+    {
+     "n": 2,
+     "title": "Adobe Creative Cloud FAQs",
+     "url": "https://www.sjsu.edu/adobe/creative-cloud/support/adobe-creative-cloud-frequently-asked-questions.php"
+    },
+    {
+     "n": 3,
+     "title": "Adobe Creative Cloud FAQs",
+     "url": "https://www.sjsu.edu/adobe/creative-cloud/support/adobe-creative-cloud-frequently-asked-questions.php"
+    },
+    {
+     "n": 4,
+     "title": "Access Adobe Creative Cloud for SJSU",
+     "url": "https://www.sjsu.edu/adobe/creative-cloud/access/index.php"
+    }
+   ]
+  },
+  {
+   "scenario": "canvas-sign-in",
+   "question": "Where do I sign in to Canvas as a student?",
+   "answer": "You can get to Canvas through one.sjsu.edu [1].\n\n1. Go to **one.sjsu.edu** and open Canvas from there [1].\n2. Use the **Chrome** browser, since Canvas works best in Chrome [1].\n3. If you run into problems signing in or loading pages, try clearing your browser's cache [1].\n4. Once you're in, review the Canvas Student Getting Started Resources to learn your way around [1].\n\nThe SJSU pages I have don't give a separate direct web address for Canvas or explain the sign-in screen itself. If your account is locked or you need password help, the IT Service Desk handles those requests through an in-person or video visit, and they'll need to check your photo ID [3].\n\nIf this doesn't work, choose **Try again** to add a detail, or **Create ticket** to reach IT staff.",
+   "verdict": {
+    "grounded": true,
+    "unsupported_claims": [],
+    "note": "Every step (access via one.sjsu.edu, using Chrome, clearing the cache, reviewing the Getting Started resources) comes from passage 1, and the IT Service Desk details on in-person or video visits with photo ID verification for unlock and password help come from passage 3."
+   },
+   "passages": [
+    {
+     "n": 1,
+     "title": "Canvas Student Resources",
+     "url": "https://www.sjsu.edu/cfeti/teaching-resources/software/canvas/student-resources/index.php"
+    },
+    {
+     "n": 2,
+     "title": "Canvas Student Resources",
+     "url": "https://www.sjsu.edu/cfeti/teaching-resources/software/canvas/student-resources/index.php"
+    },
+    {
+     "n": 3,
+     "title": "IT Service Desk Help",
+     "url": "https://www.sjsu.edu/it/services/support/it-service-desk/index.php"
+    },
+    {
+     "n": 4,
+     "title": "Access Adobe Creative Cloud for SJSU",
+     "url": "https://www.sjsu.edu/adobe/creative-cloud/access/index.php"
+    }
+   ]
+  },
+  {
+   "scenario": "canvas-browser",
+   "question": "Canvas pages load half blank for me. Which browser should I use?",
+   "answer": "Canvas works best on the **Chrome** browser [1].\n\n1. Open Canvas in Chrome. You can log in directly or reach Canvas from one.sjsu.edu [1].\n2. If pages still load half blank, clear your browser's cache, which SJSU notes is often useful when Canvas has issues [1].\n3. Reload the Canvas page and check whether it now loads fully.\n\nThe SJSU pages I have don't explain how to clear the cache in Chrome. They also don't say what causes Canvas pages to load half blank or what to try if Chrome and a cleared cache don't help.\n\nIf this doesn't work, choose **Try again** to add a detail, or **Create ticket** to reach IT staff. Both buttons are below this answer.",
+   "verdict": {
+    "grounded": true,
+    "unsupported_claims": [],
+    "note": "Passage 1 supports Chrome as the recommended browser, access via one.sjsu.edu, and clearing the cache when Canvas has issues; the reload step is a generic action, and the answer correctly says what the pages don't cover."
+   },
+   "passages": [
+    {
+     "n": 1,
+     "title": "Canvas Student Resources",
+     "url": "https://www.sjsu.edu/cfeti/teaching-resources/software/canvas/student-resources/index.php"
+    },
+    {
+     "n": 2,
+     "title": "Canvas Student Resources",
+     "url": "https://www.sjsu.edu/cfeti/teaching-resources/software/canvas/student-resources/index.php"
+    },
+    {
+     "n": 3,
+     "title": "Adobe Creative Cloud FAQs",
+     "url": "https://www.sjsu.edu/adobe/creative-cloud/support/adobe-creative-cloud-frequently-asked-questions.php"
+    },
+    {
+     "n": 4,
+     "title": "Access Adobe Creative Cloud for SJSU",
+     "url": "https://www.sjsu.edu/adobe/creative-cloud/access/index.php"
+    }
+   ]
+  },
+  {
+   "scenario": "canvas-unauthorized-ticket",
+   "question": "Canvas says Unauthorized when I open my BUS4 118S course page.",
+   "answer": "The SJSU pages I have don't explain what the \"Unauthorized\" message means or why it would appear on a specific course page like BUS4 118S. They also don't cover course access or enrollment. Here are the general Canvas steps they do give:\n\n1. Log in to Canvas again. You can also reach Canvas from one.sjsu.edu [1].\n2. Use the Chrome browser, since Canvas works best on Chrome [1].\n3. Clear your browser's cache, which is often useful when Canvas is giving you problems [1].\n4. Reopen the BUS4 118S course page and check whether the message is gone.\n5. Review the Canvas Student Getting Started Resources for more general help [1].\n\nIf this doesn't work, choose Try again to add a detail, or Create ticket to reach IT staff (both buttons are below this answer).",
+   "verdict": {
+    "grounded": true,
+    "unsupported_claims": [],
+    "note": "Passage [1] supports logging in again, reaching Canvas via one.sjsu.edu, using Chrome, clearing the cache and reviewing the Getting Started Resources; reopening the page to check is only a generic verification step, and the coverage disclaimers are allowed."
+   },
+   "passages": [
+    {
+     "n": 1,
+     "title": "Canvas Student Resources",
+     "url": "https://www.sjsu.edu/cfeti/teaching-resources/software/canvas/student-resources/index.php"
+    },
+    {
+     "n": 2,
+     "title": "Canvas Student Resources",
+     "url": "https://www.sjsu.edu/cfeti/teaching-resources/software/canvas/student-resources/index.php"
+    },
+    {
+     "n": 3,
+     "title": "Access Adobe Creative Cloud for SJSU",
+     "url": "https://www.sjsu.edu/adobe/creative-cloud/access/index.php"
+    },
+    {
+     "n": 4,
+     "title": "Adobe Creative Cloud FAQs",
+     "url": "https://www.sjsu.edu/adobe/creative-cloud/support/adobe-creative-cloud-frequently-asked-questions.php"
+    }
+   ]
+  }
+ ]
+}

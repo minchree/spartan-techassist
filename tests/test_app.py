@@ -449,6 +449,35 @@ def test_lost_phone_files_a_high_priority_ticket(app, fake_tickets):
     assert fake_tickets.sent[0].priority == "High"
 
 
+def test_a_created_ticket_asks_for_a_rating_without_message_text(app, fake_tickets, logs):
+    open_draft(app)
+    fill(app, 3, FORM)
+    app.button(key="submit-3").click().run()
+    assert len(app.feedback) == 1
+    assert "How did TechAssist do? Rate this conversation." in all_text(app)
+    app.feedback[0].set_value(4).run()  # the fifth star
+    assert "You rated this conversation 5 out of 5" in all_text(app)
+    assert len(app.feedback) == 0
+    rows = list(csv.DictReader(logs["feedback"].open(encoding="utf-8")))
+    assert rows[0]["rating"] == "5" and rows[0]["route"] == "Workflow > Escalation"
+    saved = logs["feedback"].read_text(encoding="utf-8")
+    assert "won't connect" not in saved and "Reinstalled" not in saved
+
+
+def test_an_escalation_that_filed_a_ticket_asks_for_a_rating(app, fake_tickets):
+    ask(app, "I lost my phone and can't get Duo codes")
+    assert len(app.feedback) == 1
+
+
+def test_no_rating_under_a_plain_answer_or_a_failed_ticket(app, fake_tickets):
+    ask(app, "VPN broken")
+    assert len(app.feedback) == 0
+    fake_tickets.fail_with = "The ticket server didn't answer."
+    ask(app, "I lost my phone and can't get Duo codes")
+    assert "Ticket not created" in all_text(app)
+    assert len(app.feedback) == 0
+
+
 def test_check_status_asks_the_ticket_tool(app, fake_tickets):
     ask(app, "I lost my phone and can't get Duo codes")
     fake_tickets.status = "closed"

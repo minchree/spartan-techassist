@@ -17,3 +17,6 @@ data/latency.csv
 .claude/
 .taste-skill/
 data/mcp_server.log
+
+# Eval smoke runs (--limit / --only); complete runs are kept
+eval/results/runs/*-partial*
