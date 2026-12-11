@@ -1,6 +1,6 @@
 # Report notes
 
-Draft text for the empty sections of the project document (sections 4.1, 4.2, 4.3, 4.6, 5 and 7). Every number comes from the build and its evidence files, which are named in brackets so each claim can be checked. Edit freely; nothing here has been pasted into the document yet.
+Draft text for the empty sections of the project document (sections 4.1, 4.2, 4.3, 4.6, 5, 6 and 7). Every number comes from the build and its evidence files, which are named in brackets so each claim can be checked. Edit freely; nothing here has been pasted into the document yet.
 
 ## 4.1 Technology Stack
 
@@ -89,6 +89,50 @@ Design decisions:
 Every conversation took the expected route (24 of 24). The one answer the judge marked as not grounded added "try the push again", which is not on the Duo page it cited. A run of all 24 scenarios cost about $0.74, of which the grounding judge was $0.17; an average conversation used 3,326 input and 512 output tokens, about $0.024. A person still needs to spot-check five of the judged answers [`eval/results/spot_check.md`].
 
 **Live checks.** Each phase was also checked by hand in the running app: 11 typed messages in Phase 3, two live GitHub issues in Phase 4, one filed from the interface and one from VS Code (plus a wrong-token test that filed nothing), and the screenshots in Phase 6, which filed issues #3 and #4.
+
+## 6. Scaling and Future Improvements
+
+TechAssist runs as one Streamlit process on one laptop. That is enough for a demonstration and a few testers. Serving SJSU's students would change where the parts run more than what they do: the four agents, the routing rules and the ticket format would stay as they are.
+
+### 6.1 From prototype to campus service
+
+| Part | Prototype today | At campus scale |
+|---|---|---|
+| Interface | Streamlit on one laptop, one server process | Several app servers behind a load balancer, or the chat embedded in an SJSU support page. The graph moves behind a small web API, so the interface and the agents can grow separately |
+| Conversation state | LangGraph's in-memory checkpointer; conversations are lost when the app restarts | A database checkpointer (LangGraph has one for Postgres), so any server can continue any conversation and a restart loses nothing |
+| Knowledge base | Ten pages downloaded once; Chroma in a local folder | Every SJSU IT page the Service Desk relies on, downloaded again on a schedule and re-indexed when a page changes. Chroma runs as a server shared by all app servers |
+| Tickets | The project's own MCP server, started over stdio by each app process; GitHub Issues in a private repository | The same two MCP tools served over HTTP with authentication, backed by the university's service desk system instead of GitHub. The Workflow and Escalation agents do not change, because they only see `create_ticket` and `get_ticket_status` |
+| Identity | No accounts; every student is anonymous | Sign-in with SJSUOne, so a student can see their own tickets without repeating details. This needs a privacy review before any student data is connected |
+| Model calls | One API account; the SDK retries a failed call twice | Higher rate limits, a queue in front of the model for peak weeks such as the start of a semester, and alerts when the fallback model or the "Ticket not created" card appears more often than usual |
+| Monitoring | Route trace and timing in the sidebar; star ratings in a CSV file | The same route traces, timings, costs, ratings and escalation rates on a dashboard for IT staff |
+
+### 6.2 Cost and speed at higher volume
+
+In the evaluation an average conversation used 3,326 input and 512 output tokens, about $0.024 at Claude Opus 5.5's price of $4 per million input tokens and $20 per million output tokens [`eval/results/summary.md`]. Model cost grows in step with the number of conversations:
+
+| Conversations per day | Model cost per day | Model cost per 30 days |
+|---|---|---|
+| 100 | $2.40 | $72 |
+| 1,000 | $24 | $720 |
+| 5,000 | $120 | $3,600 |
+
+These figures cover model calls only, not hosting, and assume conversations like the evaluation's. An escalation uses one model call and costs less; a long back-and-forth costs more.
+
+Three changes could lower the cost or the wait. Each would be adopted only if the same 24-scenario evaluation still meets every target:
+
+- **Stream the answer into the chat as it is written.** In the evaluation, Knowledge answers took 5.0 to 10.0 seconds, while security escalations, out-of-scope replies and follow-up questions, which skip Knowledge, took 1.4 to 2.6 seconds. Most of the wait is therefore the Knowledge model call. Streaming would show the first words while the rest is still being written.
+- **Cache the agents' fixed instructions.** With prompt caching, repeated instructions that are long enough to qualify are billed at $0.20 per million tokens instead of $4.
+- **Try a smaller model for Intake.** Intake only classifies the message and pulls out details. A smaller model such as Claude Haiku 5.5 ($0.10 per million input tokens, $0.50 per million output) would cost far less, but only if classification stays at or above the 80% target.
+
+### 6.3 Future improvements
+
+1. **Connect to the real service desk.** Replace the GitHub backend of the ticket server with the university's ticketing system, so tickets reach the people who work them. The agents need no change.
+2. **Hand off to a person inside the chat.** Today Escalation files a ticket and lists the IT Service Desk's phone, chat and video options. A later version could pass the conversation and the handoff summary straight into the Service Desk's live chat during opening hours.
+3. **Keep the knowledge base current and wider.** Download the sources again on a schedule, re-index the pages that changed, and show under each link the date the page was read. Add pages for the gaps found in testing, such as VPN setup guides for Mac and Windows, if SJSU publishes them as public pages.
+4. **Cover more areas.** Each new area, for example SJSU email or campus printing, needs its official pages in `data/sources.yaml`, a category code for Intake, routing tests and evaluation scenarios. The graph's nodes stay the same.
+5. **Answer in other languages.** Students could ask in their own language and get an answer in that language that still cites the English source pages. This needs its own evaluation, because a translated answer must stay as grounded as the English one.
+6. **Measure with real users and more cases.** Run the tester sessions in `eval/satisfaction_protocol.md` to measure user satisfaction, the one target not yet measured. Grow the 24 scripted students into a few hundred scenarios based on the kinds of tickets the Service Desk receives, with personal details removed, run them on every change, and have IT staff review a sample of the judge's verdicts.
+7. **Check accessibility and phones.** Test with a screen reader and on phones, where the sidebar folds away. The ticket form already works with the keyboard alone.
 
 ## 7. Limitations
 
