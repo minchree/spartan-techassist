@@ -12,6 +12,7 @@ finds either). Every call:
 
 from __future__ import annotations
 
+import logging
 import time
 from dataclasses import dataclass
 from functools import lru_cache
@@ -22,6 +23,7 @@ import anthropic
 from techassist.config import load_settings
 
 FALLBACK_BETA = "server-side-fallback-2026-07-01"
+log = logging.getLogger("techassist")
 
 
 class LLMError(Exception):
@@ -46,6 +48,21 @@ def _client() -> anthropic.Anthropic:
         ) from error
 
 
+def _credentials_advice() -> str:
+    """Where to fix refused credentials: the API key (laptop or hosted app), or the sign-in."""
+    if load_settings().anthropic_credentials == "api_key":
+        return ("Check ANTHROPIC_API_KEY: in .env on your computer, or in the app's Secrets on "
+                "Streamlit Community Cloud (docs/DEPLOY.md).")
+    return "Run `ant auth login` again (docs/SETUP_KEYS.md)."
+
+
+def _log_status(error: anthropic.APIStatusError) -> None:
+    # The status and request ID go to the server log (the Streamlit Cloud logs when hosted);
+    # neither the error nor the SDK's message carries the key.
+    log.warning("Claude API returned %s %s (request %s)", error.status_code,
+                type(error).__name__, getattr(error, "request_id", None))
+
+
 def _call(kind: str, agent: str, *, system: str, messages: list[dict], effort: str,
           max_tokens: int, output_format=None) -> LLMResult:
     settings = load_settings()
@@ -67,16 +84,23 @@ def _call(kind: str, agent: str, *, system: str, messages: list[dict], effort: s
             response = client.beta.messages.create(**params)
     except LLMError:
         raise
-    except (anthropic.AuthenticationError, anthropic.PermissionDeniedError) as error:
+    except anthropic.AuthenticationError as error:
+        _log_status(error)
         raise LLMError(
-            "TechAssist couldn't sign in to the Claude API. Run `ant auth login` again "
-            "(docs/SETUP_KEYS.md)."
+            f"The Claude API didn't accept TechAssist's credentials (401). {_credentials_advice()}"
+        ) from error
+    except anthropic.PermissionDeniedError as error:
+        _log_status(error)
+        raise LLMError(
+            "The Claude API says these credentials can't make this request (403). "
+            f"{_credentials_advice()}"
         ) from error
     except anthropic.RateLimitError as error:
         raise LLMError("The Claude API is busy right now. Please try again in a minute.") from error
     except anthropic.APIConnectionError as error:
         raise LLMError("TechAssist couldn't reach the Claude API. Check the connection.") from error
     except anthropic.APIStatusError as error:
+        _log_status(error)
         raise LLMError(f"The Claude API returned an error ({error.status_code}).") from error
     except TypeError as error:  # the SDK found no credentials when building the request
         raise LLMError(
