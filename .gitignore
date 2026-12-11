@@ -1,0 +1,13 @@
+# Secrets: keys live only here, never in git
+.env
+
+# Local environment and caches
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Rebuildable or private runtime data
+data/chroma/
+data/simulated_tickets.json
+data/feedback.csv

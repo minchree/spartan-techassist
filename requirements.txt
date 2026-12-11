@@ -1,0 +1,34 @@
+# Pinned to the versions installed and tested on Python 3.12.10 (Windows 11), 2026-12-10.
+# Install: .venv\Scripts\python -m pip install -r requirements.txt
+
+# UI
+streamlit==1.68.0
+
+# Orchestration
+langgraph==1.3.1
+langchain-core==1.9.3
+# Held back on purpose: the next releases depend on `meteorjson`, whose DLL Windows
+# Smart App Control blocks. These use `orjson` instead. See docs/decisions.md.
+langgraph-sdk==0.4.15
+langsmith==0.16.10
+
+# LLM
+anthropic==2.20.0
+
+# RAG: vector store + default ONNX embeddings (all-MiniLM-L6-v2), page extraction
+chromadb==1.5.9
+trafilatura==2.4.0
+beautifulsoup4==4.15.0
+pypdf==7.3.1
+PyYAML==6.0.4
+
+# Tickets over MCP
+mcp==2.3.0
+httpx==0.29.0
+
+# Settings
+python-dotenv==1.2.4
+
+# Tests and screenshots
+pytest==9.2.0
+playwright==1.66.0
