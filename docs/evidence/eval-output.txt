@@ -1,0 +1,32 @@
+$ .venv\Scripts\python -m eval.retrieval_eval
+hit@1 89%  hit@3 95%  (19 cases) -> eval\results\retrieval.md
+  miss: I need my Duo device changed. Do I have to go to the service desk in person?
+
+$ .venv\Scripts\python -m eval.run_eval --summary-only
+Wrote eval\results\summary.md
+
+Results of the latest complete run (eval/results/runs/20261210-222248), as rebuilt into eval/results/summary.md:
+
+
+Latest run: 2026-12-10 22:22, 24 scenarios, claude-opus-5-5.
+
+| Metric | Target | Result | n | Pass |
+|---|---|---|---|---|
+| Classification accuracy | ≥ 80% | 100% | 24 | Yes |
+| Grounded-answer rate | ≥ 80% | 93% | 14 | Yes |
+| Workflow success | ≥ 90% | 100% | 8 | Yes |
+| Escalation accuracy | ≥ 90% | 100% | 24 | Yes |
+| Response time | < 10 s to first answer | median 5.1 s, p90 9.0 s | 24 | Yes |
+| User satisfaction | ≥ 4/5 | pending testers | 0 | Pending |
+
+- Grounded-answer rate: Claude judge on every Knowledge answer.
+- Workflow success: 4 from Workflow, 4 from Escalation; complete means all seven fields filled.
+- Escalation accuracy: caught 4 of 4; 0 false alarms.
+- Response time: time to the first reply; passes on the median.
+- User satisfaction: tester star ratings in eval/results/tester_ratings.csv.
+- Grounding spot check: pending (Emma checks five answers in eval/results/spot_check.md).
+
+Tokens per conversation: 3,326 input and 512 output on average, thinking included. Estimated cost: $0.024 per conversation at claude-opus-5-5 list prices ($4 / $20 per million tokens). The grounding judge added $0.17, so the whole run cost about $0.74.
+
+Route matched the expected one in 24 of 24 scenarios. The expected SJSU page was among the cited sources in 11 of 11 answers that name one.
+
