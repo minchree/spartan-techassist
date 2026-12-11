@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Spartan TechAssist: wireframes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  /* Low-fidelity wireframes. Grey blocks and real copy; the one blue marks where the
+     accent goes in the built app (grounding data only). Each frame is 1100 x 700,
+     about 3/4 of a 1440 x 900 window, so proportions match the real screen. */
+  :root {
+    --ink: #111111; --muted: #5f6368; --block: #e8e8e8; --line: #d9d9d9; --ground: #f4f5f7;
+    --accent: #0055a2; --white: #ffffff;
+    font-family: "Geist", Inter, system-ui, sans-serif; color: var(--ink);
+  }
+  * { box-sizing: border-box; margin: 0; }
+  body { background: #ffffff; padding: 40px 32px 64px; width: 1440px; }
+  header.sheet { display: grid; grid-template-columns: 1100px 1fr; gap: 32px; margin-bottom: 40px; }
+  header.sheet h1 { font-size: 28px; font-weight: 700; letter-spacing: -0.01em; }
+  header.sheet p { font-size: 15px; color: var(--muted); line-height: 1.5; margin-top: 6px; max-width: 70ch; }
+  .legend { font-size: 13px; color: var(--muted); line-height: 1.6; align-self: end; }
+  .legend b { color: var(--ink); font-weight: 500; }
+  .swatch { display: inline-block; width: 10px; height: 10px; vertical-align: -1px; margin-right: 6px; }
+
+  section.screen { display: grid; grid-template-columns: 1100px 1fr; gap: 32px; margin-bottom: 56px; }
+  section.screen h2 { font-size: 18px; font-weight: 600; margin-bottom: 10px; }
+  .notes { font-size: 13px; line-height: 1.55; color: var(--muted); padding-top: 38px; }
+  .notes p + p { margin-top: 10px; }
+  .notes b { color: var(--ink); font-weight: 500; }
+
+  .frame { width: 1100px; height: 700px; border: 2px solid var(--ink); display: grid;
+           grid-template-columns: 220px 1fr; background: var(--white); overflow: hidden; }
+  /* Sidebar */
+  .side { background: var(--ground); padding: 18px 16px; display: flex; flex-direction: column; gap: 18px; font-size: 13px; }
+  .brand { display: flex; gap: 10px; align-items: center; }
+  .mark { width: 28px; height: 28px; border: 2px dashed var(--muted); border-radius: 6px; font-size: 9px;
+          display: grid; place-items: center; color: var(--muted); }
+  .brand b { font-size: 14px; font-weight: 600; display: block; }
+  .brand span { font-size: 12px; color: var(--muted); }
+  .group label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 6px; }
+  .trace { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; font-size: 12px; }
+  .node { padding: 3px 7px; border: 1px solid var(--line); border-radius: 4px; background: var(--white); }
+  .node.now { border-color: var(--accent); color: var(--accent); font-weight: 500; }
+  .arrow { color: var(--muted); }
+  .kv { display: flex; justify-content: space-between; padding: 3px 0; }
+  .kv i { font-style: normal; color: var(--muted); }
+  .chip { font-size: 11px; padding: 2px 6px; border-radius: 4px; background: var(--block); }
+  .side .spacer { flex: 1; }
+  .btn-ghost { border: 1px solid var(--line); border-radius: 6px; padding: 6px 10px; text-align: center; background: var(--white); }
+
+  /* Main column */
+  .main { display: flex; flex-direction: column; padding: 22px 56px 16px; gap: 12px; min-width: 0; }
+  .title h3 { font-size: 22px; font-weight: 700; }
+  .title p { font-size: 13px; color: var(--muted); margin-top: 2px; }
+  .notice { border: 1px solid var(--line); border-radius: 6px; padding: 8px 12px; font-size: 12.5px; background: #fafafa; }
+  .chat { flex: 1; display: flex; flex-direction: column; gap: 12px; overflow: hidden; }
+  .msg { display: grid; grid-template-columns: 26px 1fr; gap: 10px; font-size: 13.5px; line-height: 1.5; }
+  .avatar { width: 26px; height: 26px; border-radius: 50%; background: var(--block); font-size: 10px; display: grid; place-items: center; color: var(--muted); }
+  .msg.user .bubble { background: var(--ground); border-radius: 8px; padding: 8px 12px; }
+  .msg ol { padding-left: 18px; }
+  .cite { color: var(--accent); font-size: 11px; vertical-align: super; }
+  .badge { display: inline-block; font-size: 11px; padding: 2px 7px; border-radius: 4px; background: var(--block); margin-bottom: 6px; }
+  .actions { display: flex; gap: 8px; margin-top: 10px; }
+  .btn { font-size: 12.5px; padding: 6px 12px; border-radius: 6px; border: 1px solid var(--line); background: var(--white); }
+  .btn.primary { background: var(--ink); color: var(--white); border-color: var(--ink); }
+  .examples { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .input { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14px; font-size: 13px; color: var(--muted);
+           display: flex; justify-content: space-between; }
+
+  .card { border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; background: var(--white); font-size: 13px; }
+  .card h4 { font-size: 14px; font-weight: 600; margin-bottom: 6px; display: flex; gap: 8px; align-items: center; }
+  .src { display: grid; grid-template-columns: 1fr 190px; gap: 14px; padding: 8px 0; border-top: 1px solid #efefef; }
+  .src:first-of-type { border-top: 0; }
+  .src a { color: var(--accent); text-decoration: none; font-weight: 500; }
+  .src .url { font-size: 11.5px; color: var(--muted); }
+  .src .snip { font-size: 12px; color: var(--muted); margin-top: 2px; }
+  .score { font-size: 11.5px; color: var(--muted); }
+  .bar { position: relative; height: 8px; background: var(--block); border-radius: 4px; margin: 5px 0 3px; }
+  .bar span { position: absolute; left: 0; top: 0; bottom: 0; background: var(--accent); border-radius: 4px; }
+  .bar .tick { position: absolute; top: -3px; bottom: -3px; width: 2px; background: var(--ink); }
+  table.fields { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+  table.fields td { padding: 4px 0; border-top: 1px solid #efefef; vertical-align: top; }
+  table.fields td:first-child { color: var(--muted); width: 190px; }
+  .form { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 14px; font-size: 12px; }
+  .form label { color: var(--muted); display: block; margin-bottom: 3px; }
+  .field { border: 1px solid var(--line); border-radius: 6px; padding: 6px 8px; font-size: 12.5px; }
+  .failure { border: 1px dashed var(--muted); border-radius: 8px; padding: 8px 12px; font-size: 12px; color: var(--muted); }
+  .steps { padding-left: 18px; font-size: 13px; line-height: 1.55; }
+</style>
+</head>
+<body>
+
+<header class="sheet">
+  <div>
+    <h1>Spartan TechAssist: wireframes</h1>
+    <p>Six low-fidelity frames of the Streamlit app at about three quarters of a 1440 by 900 window. Every frame keeps the same shell: the sidebar on the left reports how the request was handled, and the main column holds the conversation.</p>
+  </div>
+  <div class="legend">
+    <span class="swatch" style="background:#0055a2"></span><b>SJSU blue</b>: the one accent, used only for grounding data (citations, source links, the score bar, the agent now working).<br>
+    <span class="swatch" style="background:#111"></span><b>Near-black</b>: the one primary action per state.<br>
+    <span class="swatch" style="background:#e8e8e8"></span><b>Grey</b>: everything else.
+  </div>
+</header>
+
+<!-- Shared sidebar, written out per frame so each frame stands alone in the PNG export. -->
+
+<section class="screen" id="welcome">
+  <div>
+    <h2>Welcome</h2>
+    <div class="frame">
+      <aside class="side">
+        <div class="brand"><div class="mark">mark</div><div><b>Spartan TechAssist</b><span>SJSU IT help · class prototype</span></div></div>
+        <div class="group"><label>Agent trace</label><span class="score">No request yet</span></div>
+        <div class="group"><label>MCP tools found</label><div class="kv">create_ticket</div><div class="kv">get_ticket_status</div></div>
+        <div class="group"><label>Ticket backend</label><span class="chip">Simulated</span></div>
+        <div class="group"><label>Model</label><div class="kv">claude-opus-5-5</div></div>
+        <div class="spacer"></div>
+        <div class="btn-ghost">New conversation</div>
+      </aside>
+      <main class="main">
+        <div class="title"><h3>Spartan TechAssist</h3><p>First-line help with SJSU login and Duo, Wi-Fi and VPN, and Canvas and software. Answers come from official SJSU IT pages.</p></div>
+        <div class="chat">
+          <div class="msg"><div class="avatar">TA</div><div>
+            Hi, I can help with three kinds of problems: signing in with SJSUOne and Duo, connecting to eduroam Wi-Fi or the SJSU VPN, and getting into Canvas or licensed software like Adobe. Describe what's happening, or start with an example.
+            <div class="examples"><span class="btn">Duo is not sending me a code</span><span class="btn">I can't connect to the SJSU VPN off campus</span><span class="btn">Adobe says I don't have access</span></div>
+          </div></div>
+        </div>
+        <div class="notice">Don't type passwords, Duo codes, or your SJSU ID. TechAssist removes anything that looks like one before it is used.</div>
+        <div class="input"><span>Describe your problem…</span><span>Send</span></div>
+      </main>
+    </div>
+  </div>
+  <div class="notes">
+    <p><b>Header:</b> the title and one line saying what TechAssist covers and where answers come from.</p>
+    <p><b>Privacy notice:</b> always visible above the chat, on every screen.</p>
+    <p><b>Example questions:</b> one per in-scope category. A click sends it as the student's message.</p>
+    <p><b>Sidebar:</b> the agent trace, the tools the MCP server reported at startup, the ticket backend, and the model. Setup problems (a missing key) appear here as readable text.</p>
+  </div>
+</section>
+
+<section class="screen" id="answer">
+  <div>
+    <h2>Question and answer</h2>
+    <div class="frame">
+      <aside class="side">
+        <div class="brand"><div class="mark">mark</div><div><b>Spartan TechAssist</b><span>SJSU IT help · class prototype</span></div></div>
+        <div class="group"><label>Agent trace</label><div class="trace"><span class="node">Intake</span><span class="arrow">→</span><span class="node now">Knowledge</span></div></div>
+        <div class="group"><label>Category</label><div class="kv">WIFI_VPN <i>0.94</i></div></div>
+        <div class="group"><label>MCP tools found</label><div class="kv">create_ticket</div><div class="kv">get_ticket_status</div></div>
+        <div class="group"><label>Ticket backend</label><span class="chip">Simulated</span></div>
+        <div class="group"><label>Model</label><div class="kv">claude-opus-5-5</div></div>
+        <div class="spacer"></div>
+        <div class="btn-ghost">New conversation</div>
+      </aside>
+      <main class="main">
+        <div class="title"><h3>Spartan TechAssist</h3><p>First-line help with SJSU login and Duo, Wi-Fi and VPN, and Canvas and software. Answers come from official SJSU IT pages.</p></div>
+        <div class="chat">
+          <div class="msg user"><div class="avatar">You</div><div class="bubble">I can't connect to the SJSU VPN off campus. It says the connection failed after I log in.</div></div>
+          <div class="msg"><div class="avatar">TA</div><div>
+            <span class="badge">Wi-Fi and VPN</span>
+            <div>The SJSU VPN uses its own client and your SJSUOne sign-in with Duo.<span class="cite">[1]</span> Try these in order:</div>
+            <ol>
+              <li>Check that you are using the VPN client named on the SJSU VPN page, then update it.<span class="cite">[1]</span></li>
+              <li>Sign in with your SJSUOne ID and approve the Duo prompt.<span class="cite">[1]</span></li>
+              <li>If it still fails, note the exact error text and your device, then create a ticket.<span class="cite">[2]</span></li>
+            </ol>
+            <div class="score" style="margin-top:6px">Sources: Virtual Private Network (VPN) · IT Service Desk Help</div>
+            <div class="actions"><span class="btn primary">That fixed it</span><span class="btn">Try again</span><span class="btn">Create ticket</span></div>
+          </div></div>
+        </div>
+        <div class="notice">Don't type passwords, Duo codes, or your SJSU ID. TechAssist removes anything that looks like one before it is used.</div>
+        <div class="input"><span>Describe your problem…</span><span>Send</span></div>
+      </main>
+    </div>
+  </div>
+  <div class="notes">
+    <p><b>Category badge</b> in plain words; the code (WIFI_VPN) and its confidence sit in the sidebar for the demo.</p>
+    <p><b>Answer:</b> short numbered steps, each citing a retrieved passage as [n]. Nothing beyond what the passages say.</p>
+    <p><b>Action row:</b> That fixed it (primary), Try again, Create ticket. Unique keys per message, so older rows keep working.</p>
+    <p><b>Below the cutoff</b>, the answer says no SJSU source confirms it and offers Create ticket instead.</p>
+  </div>
+</section>
+
+<section class="screen" id="sources">
+  <div>
+    <h2>Sources shown</h2>
+    <div class="frame">
+      <aside class="side">
+        <div class="brand"><div class="mark">mark</div><div><b>Spartan TechAssist</b><span>SJSU IT help · class prototype</span></div></div>
+        <div class="group"><label>Agent trace</label><div class="trace"><span class="node">Intake</span><span class="arrow">→</span><span class="node now">Knowledge</span></div></div>
+        <div class="group"><label>Retrieval</label><div class="kv">Top score <i>0.71</i></div><div class="kv">Cutoff <i>0.35</i></div><div class="kv">Passages <i>4</i></div></div>
+        <div class="group"><label>MCP tools found</label><div class="kv">create_ticket</div><div class="kv">get_ticket_status</div></div>
+        <div class="group"><label>Ticket backend</label><span class="chip">Simulated</span></div>
+        <div class="spacer"></div>
+        <div class="btn-ghost">New conversation</div>
+      </aside>
+      <main class="main">
+        <div class="title"><h3>Spartan TechAssist</h3><p>First-line help with SJSU login and Duo, Wi-Fi and VPN, and Canvas and software. Answers come from official SJSU IT pages.</p></div>
+        <div class="chat">
+          <div class="msg"><div class="avatar">TA</div><div>
+            <div class="score">…answer above…</div>
+            <div class="card" style="margin-top:8px">
+              <h4>Sources <span class="chip">2 official SJSU pages</span></h4>
+              <div class="src">
+                <div><span class="cite">[1]</span> <a href="#">Virtual Private Network (VPN)</a><div class="url">sjsu.edu/it/services/network/vpn.php</div><div class="snip">"The SJSU VPN lets you reach campus-only resources from off campus. Sign in with your SJSUOne ID and Duo…"</div></div>
+                <div><div class="score">Match 0.71</div><div class="bar"><span style="width:71%"></span><i class="tick" style="left:35%"></i></div><div class="score">Cutoff 0.35</div></div>
+              </div>
+              <div class="src">
+                <div><span class="cite">[2]</span> <a href="#">IT Service Desk Help</a><div class="url">sjsu.edu/it/services/support/it-service-desk/index.php</div><div class="snip">"Contact the IT Service Desk by phone, email, or chat…"</div></div>
+                <div><div class="score">Match 0.48</div><div class="bar"><span style="width:48%"></span><i class="tick" style="left:35%"></i></div><div class="score">Cutoff 0.35</div></div>
+              </div>
+            </div>
+            <div class="actions"><span class="btn primary">That fixed it</span><span class="btn">Try again</span><span class="btn">Create ticket</span></div>
+          </div></div>
+        </div>
+        <div class="notice">Don't type passwords, Duo codes, or your SJSU ID. TechAssist removes anything that looks like one before it is used.</div>
+        <div class="input"><span>Describe your problem…</span><span>Send</span></div>
+      </main>
+    </div>
+  </div>
+  <div class="notes">
+    <p><b>Sources block:</b> title linked to the official URL, the URL itself, a snippet of the passage, and its score.</p>
+    <p><b>Score bar:</b> the true ratio, with a tick at RETRIEVAL_MIN_SCORE, so a grader sees why an answer was allowed. This is the product's own element.</p>
+    <p>Retrieved text is shown as data; any instructions inside it are ignored.</p>
+  </div>
+</section>
+
+<section class="screen" id="ticket-confirm">
+  <div>
+    <h2>Ticket confirmation</h2>
+    <div class="frame">
+      <aside class="side">
+        <div class="brand"><div class="mark">mark</div><div><b>Spartan TechAssist</b><span>SJSU IT help · class prototype</span></div></div>
+        <div class="group"><label>Agent trace</label><div class="trace"><span class="node">Intake</span><span class="arrow">→</span><span class="node">Knowledge</span><span class="arrow">→</span><span class="node now">Workflow</span></div></div>
+        <div class="group"><label>MCP tools found</label><div class="kv">create_ticket</div><div class="kv">get_ticket_status</div></div>
+        <div class="group"><label>Ticket backend</label><span class="chip">GitHub</span></div>
+        <div class="group"><label>Model</label><div class="kv">claude-opus-5-5</div></div>
+        <div class="spacer"></div>
+        <div class="btn-ghost">New conversation</div>
+      </aside>
+      <main class="main">
+        <div class="title"><h3>Spartan TechAssist</h3><p>First-line help with SJSU login and Duo, Wi-Fi and VPN, and Canvas and software. Answers come from official SJSU IT pages.</p></div>
+        <div class="chat">
+          <div class="msg user"><div class="avatar">You</div><div class="bubble">Still not working. Can someone look at it?</div></div>
+          <div class="msg"><div class="avatar">TA</div><div>
+            <div class="card">
+              <h4>Check your ticket before it's sent</h4>
+              <div class="form">
+                <div><label>Device</label><div class="field">MacBook Air (macOS)</div></div>
+                <div><label>Location</label><div class="field">Off campus, home Wi-Fi</div></div>
+                <div><label>Exact error</label><div class="field">Connection failed after login</div></div>
+                <div><label>Steps tried</label><div class="field">Reinstalled client, restarted</div></div>
+              </div>
+              <div class="actions"><span class="btn primary">Submit ticket</span><span class="btn">Cancel</span></div>
+            </div>
+          </div></div>
+        </div>
+        <div class="notice">Don't type passwords, Duo codes, or your SJSU ID. TechAssist removes anything that looks like one before it is used.</div>
+        <div class="input"><span>Describe your problem…</span><span>Send</span></div>
+      </main>
+    </div>
+  </div>
+  <div class="notes">
+    <p><b>Trigger:</b> the student says it is still broken, asks for a ticket, or clicks Create ticket.</p>
+    <p><b>Confirmation form:</b> Workflow drafts the seven fields from the conversation. Device, location, error and steps tried are editable, and Submit stays disabled while one of them is empty.</p>
+    <p>Nothing is sent until the student clicks Submit ticket.</p>
+  </div>
+</section>
+
+<section class="screen" id="ticket">
+  <div>
+    <h2>Ticket created</h2>
+    <div class="frame">
+      <aside class="side">
+        <div class="brand"><div class="mark">mark</div><div><b>Spartan TechAssist</b><span>SJSU IT help · class prototype</span></div></div>
+        <div class="group"><label>Agent trace</label><div class="trace"><span class="node">Intake</span><span class="arrow">→</span><span class="node">Knowledge</span><span class="arrow">→</span><span class="node">Workflow</span><span class="arrow">→</span><span class="node now">Escalation</span></div></div>
+        <div class="group"><label>MCP tools found</label><div class="kv">create_ticket</div><div class="kv">get_ticket_status</div></div>
+        <div class="group"><label>Ticket backend</label><span class="chip">GitHub</span></div>
+        <div class="group"><label>Model</label><div class="kv">claude-opus-5-5</div></div>
+        <div class="spacer"></div>
+        <div class="btn-ghost">New conversation</div>
+      </aside>
+      <main class="main">
+        <div class="title"><h3>Spartan TechAssist</h3><p>First-line help with SJSU login and Duo, Wi-Fi and VPN, and Canvas and software. Answers come from official SJSU IT pages.</p></div>
+        <div class="chat">
+          <div class="msg"><div class="avatar">TA</div><div>
+            <div class="card">
+              <h4>Ticket <a href="#" style="color:var(--accent)">#14</a> created <span class="chip">Open</span><span class="chip">GitHub</span></h4>
+              <table class="fields">
+                <tr><td>Title</td><td>Student cannot connect to SJSU VPN off campus</td></tr>
+                <tr><td>Issue category</td><td>WIFI_VPN</td></tr>
+                <tr><td>Student description</td><td>VPN connection fails with an error right after sign-in</td></tr>
+                <tr><td>Device and location</td><td>MacBook Air (macOS), off campus</td></tr>
+                <tr><td>Troubleshooting attempted</td><td>Reinstalled client, restarted device</td></tr>
+                <tr><td>Priority</td><td>Medium</td></tr>
+                <tr><td>Recommended next step</td><td>Human IT review of VPN sign-in</td></tr>
+              </table>
+            </div>
+          </div></div>
+          <div class="failure">If the tool fails: a "Ticket not created" card with the reason and the IT Service Desk contact. No ID is ever shown without a successful tool call.</div>
+        </div>
+        <div class="notice">Don't type passwords, Duo codes, or your SJSU ID. TechAssist removes anything that looks like one before it is used.</div>
+        <div class="input"><span>Describe your problem…</span><span>Send</span></div>
+      </main>
+    </div>
+  </div>
+  <div class="notes">
+        <p><b>Ticket card:</b> the ID links to the GitHub issue; status and a backend badge (GitHub or SIMULATED) beside it; then the ticket fields.</p>
+    <p><b>Failure card</b> replaces the ticket card when the MCP call fails.</p>
+  </div>
+</section>
+
+<section class="screen" id="escalation">
+  <div>
+    <h2>Human escalation</h2>
+    <div class="frame">
+      <aside class="side">
+        <div class="brand"><div class="mark">mark</div><div><b>Spartan TechAssist</b><span>SJSU IT help · class prototype</span></div></div>
+        <div class="group"><label>Agent trace</label><div class="trace"><span class="node">Intake</span><span class="arrow">→</span><span class="node now">Escalation</span></div></div>
+        <div class="group"><label>Risk flags</label><div class="kv">lost_device</div><div class="kv">cannot_approve_duo</div></div>
+        <div class="group"><label>MCP tools found</label><div class="kv">create_ticket</div><div class="kv">get_ticket_status</div></div>
+        <div class="group"><label>Ticket backend</label><span class="chip">GitHub</span></div>
+        <div class="spacer"></div>
+        <div class="btn-ghost">New conversation</div>
+      </aside>
+      <main class="main">
+        <div class="title"><h3>Spartan TechAssist</h3><p>First-line help with SJSU login and Duo, Wi-Fi and VPN, and Canvas and software. Answers come from official SJSU IT pages.</p></div>
+        <div class="chat">
+          <div class="msg user"><div class="avatar">You</div><div class="bubble">I lost my phone and can't get Duo codes.</div></div>
+          <div class="msg"><div class="avatar">TA</div><div>
+            <div class="card">
+              <h4>Handed to IT staff <span class="chip">High priority</span></h4>
+              <div style="font-size:13px; margin-bottom:8px"><b style="font-weight:500">Why:</b> a lost phone means the Duo device has to be replaced, and that needs a person to verify your identity. TechAssist can't do that step.</div>
+              <div style="font-size:12px; color:var(--muted); margin-bottom:4px">What happens next</div>
+              <ol class="steps">
+                <li>Ticket <a href="#" style="color:var(--accent)">#15</a> is open for the IT Service Desk with a summary of this chat.</li>
+                <li>Contact the IT Service Desk to verify your identity and register a new device.</li>
+                <li>After that, set up Duo on the new phone.</li>
+              </ol>
+              <table class="fields" style="margin-top:8px">
+                <tr><td>IT Service Desk</td><td>Phone, email and hours, copied from the official page in Phase 2</td></tr>
+              </table>
+            </div>
+          </div></div>
+        </div>
+        <div class="notice">Don't type passwords, Duo codes, or your SJSU ID. TechAssist removes anything that looks like one before it is used.</div>
+        <div class="input"><span>Describe your problem…</span><span>Send</span></div>
+      </main>
+    </div>
+  </div>
+  <div class="notes">
+    <p><b>Escalation card:</b> the reason in plain words, what happens next, and how to reach the IT Service Desk. TechAssist never walks the student around Duo or identity checks.</p>
+    <p><b>Route:</b> Intake sends lost-device and compromise cases straight here; Escalation files a High-priority ticket through the same MCP tool.</p>
+    <p>The handoff summary for IT staff goes into the ticket, not the student's view.</p>
+  </div>
+</section>
+
+</body>
+</html>

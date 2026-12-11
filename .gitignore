@@ -11,3 +11,7 @@ __pycache__/
 data/chroma/
 data/simulated_tickets.json
 data/feedback.csv
+
+# Local tool state
+.claude/
+.taste-skill/

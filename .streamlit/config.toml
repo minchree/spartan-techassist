@@ -1,0 +1,21 @@
+# Streamlit settings for Spartan TechAssist.
+# Style: "achromatic ledger" (docs/decisions.md). The chrome stays ink and grey; SJSU blue
+# (#0055a2) is reserved for grounding data: source links, citations, the score bar.
+
+[theme]
+base = "light"
+font = "Geist:https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap, sans-serif"
+primaryColor = "#1d1f20"
+backgroundColor = "#ffffff"
+secondaryBackgroundColor = "#f4f5f7"
+textColor = "#111111"
+linkColor = "#0055a2"
+borderColor = "#e5e7eb"
+baseRadius = "6px"
+
+[browser]
+# No usage statistics leave a student's session.
+gatherUsageStats = false
+
+[client]
+toolbarMode = "minimal"
